@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZUKKO MATH — Matematika Akademiyasi</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', 'Georgia', sans-serif; }
+  
+  body {
+    background: #0d0000;
+    background-image: 
+      radial-gradient(circle at 15% 15%, rgba(255,215,0,0.3) 0%, transparent 40%),
+      radial-gradient(circle at 85% 85%, rgba(255,100,100,0.25) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(178,34,34,0.35) 0%, transparent 55%),
+      repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(255,215,0,0.05) 30px, rgba(255,215,0,0.05) 60px);
+    min-height:100vh;
+    padding: 10px;
+    color:#fff;
+    overflow-x:hidden;
+  }
+  
+  body::before {
+    content:"";
+    position:fixed; inset:0;
+    background-image: 
+      radial-gradient(2px 2px at 20% 30%, #FFD700, transparent),
+      radial-gradient(2px 2px at 60% 70%, #FFD700, transparent),
+      radial-gradient(1px 1px at 50% 50%, #fff, transparent),
+      radial-gradient(1px 1px at 80% 10%, #fff, transparent),
+      radial-gradient(2px 2px at 90% 60%, #FFD700, transparent),
+      radial-gradient(1px 1px at 30% 90%, #fff, transparent);
+    background-size: 200% 200%;
+    animation: starMove 25s linear infinite;
+    pointer-events:none; z-index:0; opacity:0.6;
+  }
+  
+  @keyframes starMove { from { background-position: 0 0; } to { background-position: 100% 100%; } }
+  
+  .container { max-width:1000px; margin:0 auto; position:relative; z-index:1; }
+  
+  /* === HEADER === */
+  .header {
+    background: linear-gradient(135deg, #8B0000 0%, #B22222 40%, #FFD700 50%, #B22222 60%, #8B0000 100%);
+    border: 4px solid #FFD700;
+    border-radius: 24px;
+    padding: 14px;
+    text-align:center;
+    box-shadow: 0 15px 60px rgba(0,0,0,0.9), 0 0 50px rgba(255,215,0,0.5);
+    margin-bottom: 12px;
+    position:relative;
+    overflow:hidden;
+  }
+  
+  .header::before {
+    content:"";
+    position:absolute; top:-50%; left:-50%;
+    width:200%; height:200%;
+    background: conic-gradient(transparent, rgba(255,215,0,0.3), transparent 25%);
+    animation: rotate 5s linear infinite;
+  }
+  
+  @keyframes rotate { to { transform: rotate(360deg); } }
+  
+  .header-inner {
+    background: linear-gradient(135deg, #8B0000, #B22222);
+    border-radius: 18px; padding: 12px;
+    position:relative; z-index:2;
+  }
+  
+  .header-top {
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom: 6px; gap: 5px; flex-wrap:wrap;
+  }
+  
+  .coin-display {
+    background: linear-gradient(145deg, #FFD700, #DAA520);
+    color:#4a0000; padding: 6px 12px; border-radius: 20px;
+    font-weight:bold; font-size:0.85em;
+    display:flex; align-items:center; gap:5px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+    border: 2px solid #fff;
+    animation: coinBounce 2s ease infinite;
+  }
+  
+  @keyframes coinBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  
+  .coin-icon {
+    display:inline-block; width:20px; height:20px;
+    background: radial-gradient(circle at 30% 30%, #FFE55C, #FFD700 50%, #B8860B);
+    border-radius:50%; border: 2px solid #8B6914;
+    font-size:0.75em; line-height:16px; text-align:center;
+    color:#8B6914; font-weight:bold;
+  }
+  
+  .header-btn {
+    color:#fff; border: 2px solid #FFD700;
+    padding: 7px 10px; border-radius: 20px;
+    cursor:pointer; font-weight:bold; font-size:0.72em;
+    transition: all 0.3s; box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+    display:flex; align-items:center; gap:3px;
+  }
+  
+  .header-btn:hover { transform: scale(1.1); }
+  .header-btn.teacher { background: linear-gradient(145deg, #2196F3, #1565C0); }
+  .header-btn.shop { background: linear-gradient(145deg, #9C27B0, #6A1B9A); }
+  .header-btn.sound { background: linear-gradient(145deg, #4CAF50, #2E7D32); }
+  .header-btn.sound.off { background: linear-gradient(145deg, #757575, #424242); }
+  
+  .header h1 {
+    font-size: 1.8em; color:#FFD700;
+    text-shadow: 2px 2px 0 #4a0000, 0 0 20px #FFD700, 0 0 40px #FFD700;
+    letter-spacing:2px; position:relative;
+    animation: glow 2s ease infinite alternate;
+  }
+  
+  @keyframes glow {
+    from { text-shadow: 2px 2px 0 #4a0000, 0 0 20px #FFD700; }
+    to { text-shadow: 2px 2px 0 #4a0000, 0 0 30px #FFD700, 0 0 60px #FFD700; }
+  }
+  
+  .header p { color:#FFE4B5; font-style:italic; font-size:0.75em; margin-top:2px; }
+  
+  /* === EKRANLAR === */
+  .screen {
+    background: linear-gradient(145deg, #FFF8DC, #FFE4B5);
+    border: 4px double #8B0000;
+    border-radius: 22px;
+    padding: 18px 14px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    text-align:center; display:none;
+  }
+  
+  .screen.active { display:block; animation: screenIn 0.4s ease; }
+  
+  @keyframes screenIn {
+    from { opacity:0; transform: translateY(20px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+  
+  .screen h2 { color:#8B0000; font-size:1.4em; margin-bottom:4px; }
+  .screen .subtitle { color:#B22222; font-style:italic; margin-bottom:14px; font-size:0.85em; }
+  
+  /* === SINF KARTOCHKALAR === */
+  .grades-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+    gap: 8px; max-width: 780px; margin: 0 auto;
+  }
+  
+  .grade-card {
+    background: linear-gradient(145deg, #fff, #f0f0f0);
+    border-radius: 14px; padding: 10px 6px;
+    cursor:pointer; transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position:relative; overflow:hidden;
+    border: 3px solid transparent;
+  }
+  
+  .grade-card::before {
+    content:""; position:absolute; top:0; left:0; right:0; height: 4px;
+    background: linear-gradient(90deg, #FFD700, #8B0000, #FFD700);
+  }
+  
+  .grade-card:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    border-color:#FFD700;
+  }
+  
+  .grade-card .g-icon { font-size: 1.7em; display:block; margin-bottom:3px; }
+  .grade-card .g-name { font-weight:bold; font-size:0.82em; color:#8B0000; }
+  .grade-card .g-count { color:#888; font-size:0.65em; margin-top:2px; }
+  
+  .grade-card.g1 { border-color:#4CAF50; }
+  .grade-card.g2 { border-color:#2196F3; }
+  .grade-card.g3 { border-color:#FF9800; }
+  .grade-card.g4 { border-color:#9C27B0; }
+  .grade-card.g5 { border-color:#F44336; }
+  
+  /* === MAVZULAR === */
+  .topics-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px; max-width: 850px; margin: 0 auto;
+  }
+  
+  .topic-card {
+    background: linear-gradient(145deg, #fff, #f8f8f8);
+    border: 3px solid #DAA520; border-radius: 16px;
+    padding: 14px; text-align:left; cursor:pointer;
+    transition: all 0.3s; box-shadow: 0 5px 18px rgba(0,0,0,0.2);
+    position:relative; overflow:hidden;
+  }
+  
+  .topic-card::before {
+    content:""; position:absolute; top:0; left:0; width:5px; height:100%;
+    background: linear-gradient(180deg, #FFD700, #8B0000);
+  }
+  
+  .topic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+    border-color:#FFD700;
+  }
+  
+  .topic-card .t-emoji { font-size: 1.8em; display:block; margin-bottom: 6px; }
+  .topic-card .t-name { color:#8B0000; font-weight:bold; font-size:0.95em; margin-bottom: 5px; word-break:break-word; }
+  
+  .badge-pill {
+    background: linear-gradient(145deg, #8B0000, #B22222);
+    color:#FFD700; padding: 2px 8px; border-radius: 10px;
+    font-size:0.65em; font-weight:bold; display:inline-block;
+    margin-right: 3px; margin-top: 3px;
+  }
+  
+  .badge-pill.green { background: linear-gradient(145deg, #4CAF50, #2E7D32); }
+  .badge-pill.blue { background: linear-gradient(145deg, #2196F3, #1565C0); }
+  .badge-pill.red { background: linear-gradient(145deg, #F44336, #C62828); }
+  
+  /* === TANLASH === */
+  .selection-box {
+    background: #fff; border-radius: 16px; padding: 16px;
+    max-width: 600px; margin: 0 auto 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+  }
+  
+  .selection-box h3 { color:#8B0000; font-size:1em; margin-bottom: 10px; }
+  
+  .option-grid {
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  }
+  
+  .select-option {
+    background: #FFF8DC; border: 2px solid #DAA520;
+    border-radius: 12px; padding: 12px 6px;
+    cursor:pointer; transition: all 0.2s;
+    font-weight:bold; color:#8B0000; font-size:0.85em;
+    text-align:center;
+  }
+  
+  .select-option:hover {
+    background: #FFD700; border-color:#8B0000; transform: scale(1.05);
+  }
+  
+  .select-option.selected {
+    background: linear-gradient(145deg, #8B0000, #B22222);
+    color:#FFD700; border-color:#FFD700;
+    box-shadow: 0 0 15px rgba(255,215,0,0.6);
+  }
+  
+  .select-option .opt-icon { font-size:1.4em; display:block; margin-bottom:2px; }
+  .select-option .opt-time { font-size:0.7em; color:#888; margin-top:3px; }
+  .select-option.selected .opt-time { color:#FFE4B5; }
+  
+  /* === REJIM TANLASH === */
+  .mode-grid {
+    display:grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    max-width: 500px; margin: 0 auto 15px;
+  }
+  
+  .mode-card {
+    background: linear-gradient(145deg, #fff, #f0f0f0);
+    border: 3px solid #DAA520; border-radius: 18px;
+    padding: 20px 12px; cursor:pointer;
+    transition: all 0.3s; text-align:center;
+  }
+  
+  .mode-card:hover {
+    transform: translateY(-5px); border-color:#FFD700;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  }
+  
+  .mode-card.selected {
+    background: linear-gradient(145deg, #FFE4B5, #FFD700);
+    border-color:#8B0000;
+    box-shadow: 0 0 25px rgba(255,215,0,0.7);
+  }
+  
+  .mode-card .m-icon { font-size: 2.5em; display:block; margin-bottom:8px; }
+  .mode-card .m-name { color:#8B0000; font-weight:bold; font-size:1em; }
+  .mode-card .m-desc { color:#888; font-size:0.72em; margin-top:4px; }
+  
+  /* === ISM KIRITISH === */
+  .players-input {
+    display:grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    max-width: 550px; margin: 0 auto;
+  }
+  
+  .player-input-box {
+    background: #fff; border-radius: 16px; padding: 14px;
+    border: 3px solid #DAA520;
+  }
+  
+  .player-input-box.p1 { border-color:#2196F3; }
+  .player-input-box.p2 { border-color:#F44336; }
+  
+  .player-input-box label {
+    display:block; font-weight:bold; margin-bottom: 6px; font-size:0.9em;
+  }
+  
+  .player-input-box.p1 label { color:#1565C0; }
+  .player-input-box.p2 label { color:#C62828; }
+  
+  .player-input-box input {
+    width:100%; padding: 10px 12px;
+    border: 2px solid #DAA520; border-radius: 10px;
+    font-size:1em; background:#FFF8DC; color:#4a0000;
+    font-family: inherit; font-weight:bold;
+  }
+  
+  .player-input-box input:focus {
+    outline:none; border-color:#8B0000;
+    box-shadow: 0 0 10px rgba(255,215,0,0.5);
+  }
+  
+  /* === O'YIN === */
+  .top-bar {
+    display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 5px;
+    margin-bottom: 10px;
+  }
+  
+  .badge {
+    background: linear-gradient(145deg, #8B0000, #4a0000);
+    border: 2px solid #FFD700; border-radius: 12px;
+    padding: 7px 3px; text-align:center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  }
+  
+  .badge .lbl { font-size:0.55em; color:#FFD700; text-transform:uppercase; }
+  .badge .val { font-size:1em; font-weight:bold; color:#fff; margin-top:2px; }
+  
+  .badge.timer-badge.warning { animation: pulseRed 0.6s ease infinite; }
+  
+  @keyframes pulseRed {
+    0%,100% { box-shadow: 0 4px 15px rgba(0,0,0,0.4), 0 0 0 rgba(255,0,0,0); }
+    50% { box-shadow: 0 4px 15px rgba(0,0,0,0.4), 0 0 25px rgba(255,0,0,0.9); }
+  }
+  
+  .timer-bar-wrap {
+    height: 10px; background: rgba(0,0,0,0.5);
+    border-radius: 10px; overflow:hidden; margin-bottom: 10px;
+    border: 2px solid #FFD700;
+  }
+  
+  .timer-bar {
+    height:100%; width:100%;
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    border-radius:10px;
+    transition: width 0.1s linear, background 0.3s;
+  }
+  
+  .turn-banner {
+    background: linear-gradient(145deg, #2196F3, #1565C0);
+    color:#fff; padding: 10px 16px; border-radius: 14px;
+    font-weight:bold; font-size:1em; margin-bottom: 10px;
+    text-align:center; border: 3px solid #FFD700;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    animation: bannerPulse 1.5s ease infinite;
+  }
+  
+  .turn-banner.p2 {
+    background: linear-gradient(145deg, #F44336, #C62828);
+  }
+  
+  @keyframes bannerPulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+  
+  .question-card {
+    background: linear-gradient(145deg, #FFF8DC, #FFEFD5);
+    border: 4px solid #FFD700; border-radius: 20px;
+    padding: 20px 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    position:relative;
+    animation: cardIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    text-align:center;
+  }
+  
+  @keyframes cardIn {
+    from { opacity:0; transform: scale(0.85) translateY(20px); }
+    to { opacity:1; transform: scale(1) translateY(0); }
+  }
+  
+  .question-card .q-num-badge {
+    display:inline-block;
+    background: linear-gradient(145deg, #8B0000, #B22222);
+    color:#FFD700; padding: 4px 14px; border-radius: 18px;
+    font-size:0.75em; font-weight:bold; margin-bottom: 10px;
+  }
+  
+  .question-card .q-text {
+    font-size: 1.3em; font-weight:bold; color:#4a0000;
+    line-height:1.4; margin-bottom: 18px; word-break:break-word;
+  }
+  
+  .answers { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  
+  .answer-btn {
+    border: none; border-radius: 16px; padding: 20px 10px;
+    font-size: 1.05em; font-weight:bold; color:#fff;
+    cursor:pointer; transition: all 0.15s;
+    position:relative; overflow:hidden;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    box-shadow: 0 5px 0 rgba(0,0,0,0.3), 0 8px 20px rgba(0,0,0,0.3);
+    min-height: 66px;
+    display:flex; align-items:center; justify-content:center;
+    word-break:break-word;
+  }
+  
+  .answer-btn::before {
+    content:""; position:absolute; top:0; left:0; right:0; height: 40%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+    border-radius: 16px 16px 0 0;
+  }
+  
+  .answer-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 rgba(0,0,0,0.3), 0 12px 25px rgba(0,0,0,0.4);
+    filter: brightness(1.1);
+  }
+  
+  .answer-btn:active:not(:disabled) { transform: translateY(3px); }
+  
+  .answer-btn.a0 { background: linear-gradient(145deg, #FF5252, #D32F2F); }
+  .answer-btn.a1 { background: linear-gradient(145deg, #448AFF, #1976D2); }
+  .answer-btn.a2 { background: linear-gradient(145deg, #FFB300, #F57C00); }
+  .answer-btn.a3 { background: linear-gradient(145deg, #66BB6A, #388E3C); }
+  
+  .answer-btn.correct {
+    background: linear-gradient(145deg, #00E676, #00C853) !important;
+    animation: correctPop 0.5s ease;
+    box-shadow: 0 0 30px #00E676, 0 5px 0 rgba(0,0,0,0.3) !important;
+  }
+  
+  @keyframes correctPop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  
+  .answer-btn.wrong {
+    background: linear-gradient(145deg, #FF1744, #B71C1C) !important;
+    animation: wrongShake 0.4s ease;
+  }
+  
+  @keyframes wrongShake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+  
+  .answer-btn:disabled { cursor: default; }
+  
+  .feedback {
+    position:absolute; top: 50%; left:50%;
+    transform: translate(-50%,-50%);
+    font-size: 5em; z-index: 10; pointer-events:none;
+    animation: feedbackPop 0.8s ease forwards;
+  }
+  
+  @keyframes feedbackPop {
+    0% { transform: translate(-50%,-50%) scale(0); opacity:0; }
+    50% { transform: translate(-50%,-50%) scale(1.3); opacity:1; }
+    100% { transform: translate(-50%,-50%) scale(1.5); opacity:0; }
+  }
+  
+  .flying-coin {
+    position:fixed; width: 30px; height: 30px;
+    background: radial-gradient(circle at 30% 30%, #FFE55C, #FFD700 50%, #B8860B);
+    border-radius:50%; border: 3px solid #8B6914;
+    z-index: 9999; pointer-events:none;
+    box-shadow: 0 0 20px #FFD700;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:bold; color:#8B6914; font-size:0.85em;
+  }
+  
+  /* === USTOZ === */
+  .teacher-form {
+    background:#fff; border-radius: 16px; padding: 16px;
+    max-width: 650px; margin: 0 auto 12px;
+    text-align:left; box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+  }
+  
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display:block; color:#8B0000; font-weight:bold; font-size:0.85em; margin-bottom: 4px; }
+  
+  .form-group input, .form-group select, .form-group textarea {
+    width:100%; padding: 9px 11px;
+    border: 2px solid #DAA520; border-radius: 9px;
+    font-size:0.95em; background:#FFF8DC; color:#4a0000;
+    font-family: inherit;
+  }
+  
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline:none; border-color:#8B0000;
+    box-shadow: 0 0 10px rgba(255,215,0,0.5);
+  }
+  
+  .answer-options { display:grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .answer-options .opt-row { display:flex; gap:5px; align-items:center; }
+  .answer-options .opt-row input[type="radio"] {
+    width: 20px; height: 20px; accent-color: #4CAF50;
+    cursor:pointer; flex-shrink:0;
+  }
+  .answer-options .opt-row input[type="text"] { flex:1; }
+  
+  .q-preview-item {
+    background:#fff; border: 2px solid #DAA520;
+    border-radius: 9px; padding: 8px 10px; margin-bottom: 5px;
+    display:flex; justify-content:space-between; align-items:center;
+    gap: 6px; font-size:0.8em;
+  }
+  
+  .q-preview-item .qp-text { flex:1; color:#4a0000; font-weight:bold; word-break:break-word; text-align:left; }
+  .q-preview-item .qp-answer { color:#228B22; font-size:0.85em; }
+  
+  .mini-btn {
+    background: linear-gradient(145deg, #F44336, #C62828);
+    color:#fff; border:none; padding: 4px 8px; border-radius: 6px;
+    cursor:pointer; font-size:0.72em; font-weight:bold; flex-shrink:0;
+  }
+  
+  .mini-btn:hover { transform: scale(1.05); }
+  .mini-btn.blue { background: linear-gradient(145deg, #2196F3, #1565C0); }
+  
+  .ttopic-item {
+    background:#fff; border: 2px solid #DAA520;
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 6px;
+    display:flex; justify-content:space-between; align-items:center; gap: 6px;
+  }
+  
+  .ttopic-item .tt-info { flex:1; text-align:left; }
+  .ttopic-item .tt-name { color:#8B0000; font-weight:bold; font-size:0.9em; }
+  .ttopic-item .tt-meta { color:#888; font-size:0.72em; margin-top:2px; }
+  .ttopic-item .tt-actions { display:flex; gap: 4px; }
+  
+  /* === DO'KON === */
+  .shop-items {
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px; max-width: 750px; margin: 0 auto;
+  }
+  
+  .shop-item {
+    background:#fff; border-radius: 16px; padding: 12px 8px;
+    text-align:center; border: 3px solid #DAA520;
+    transition: all 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    position:relative; overflow:hidden;
+  }
+  
+  .shop-item:hover { transform: translateY(-5px); border-color:#FFD700; }
+  .shop-item .item-emoji { font-size: 2.4em; display:block; margin-bottom: 5px; }
+  .shop-item .item-name { font-weight:bold; color:#8B0000; font-size:0.85em; margin-bottom: 4px; }
+  .shop-item .item-price {
+    background: linear-gradient(145deg, #FFD700, #DAA520);
+    color:#4a0000; padding: 3px 10px; border-radius: 12px;
+    font-weight:bold; font-size:0.78em; display:inline-block; margin-bottom: 6px;
+  }
+  
+  .shop-item .buy-btn {
+    background: linear-gradient(145deg, #4CAF50, #388E3C);
+    color:#fff; border: 2px solid #2E7D32;
+    padding: 6px 12px; border-radius: 10px; cursor:pointer;
+    font-weight:bold; font-size:0.78em; width:100%;
+  }
+  
+  .shop-item .buy-btn:disabled {
+    background: #ccc; border-color:#999; cursor: not-allowed; opacity:0.6;
+  }
+  
+  .shop-item.owned {
+    border-color:#4CAF50;
+    background: linear-gradient(145deg, #E8F5E9, #C8E6C9);
+  }
+  
+  .shop-item.owned::before {
+    content:"✓ OLINGAN"; position:absolute; top:0; left:0; right:0;
+    background:#4CAF50; color:#fff; font-size:0.6em;
+    font-weight:bold; padding: 2px;
+  }
+  
+  /* === NATIJA === */
+  .result-screen { animation: cardIn 0.5s ease; text-align:center; }
+  .result-screen .big-emoji { font-size: 4em; margin-bottom: 8px; animation: bounce 1s ease infinite; }
+  
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  
+  .result-screen h2 { color:#8B0000; font-size:1.6em; margin-bottom: 10px; }
+  
+  .result-stats {
+    display:flex; justify-content:center; gap: 10px;
+    margin: 15px 0; flex-wrap:wrap;
+  }
+  
+  .result-stat {
+    background:#fff; border-radius: 12px; padding: 10px 16px;
+    border: 3px solid #FFD700; box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  }
+  
+  .result-stat .num { font-size:1.4em; font-weight:bold; color:#B22222; }
+  .result-stat .lbl { font-size:0.7em; color:#888; }
+  
+  .coins-earned {
+    background: linear-gradient(145deg, #FFD700, #DAA520);
+    color:#4a0000; padding: 10px 20px; border-radius: 18px;
+    font-weight:bold; font-size:1.1em; display:inline-block; margin: 10px 0;
+  }
+  
+  .pvp-result {
+    display:grid; grid-template-columns: 1fr auto 1fr; gap: 8px;
+    max-width: 600px; margin: 15px auto; align-items:center;
+  }
+  
+  .pvp-player-result {
+    background:#fff; border-radius: 16px; padding: 16px 10px;
+    border: 4px solid #DAA520; text-align:center;
+  }
+  
+  .pvp-player-result.winner {
+    background: linear-gradient(145deg, #FFF8DC, #FFD700);
+    border-color:#FFD700;
+    box-shadow: 0 0 30px rgba(255,215,0,0.7);
+    animation: winnerPulse 1.5s ease infinite;
+  }
+  
+  @keyframes winnerPulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+  
+  .pvp-player-result.p1 { border-color:#2196F3; }
+  .pvp-player-result.p2 { border-color:#F44336; }
+  
+  .pvp-player-result .pr-name { font-weight:bold; font-size:1.05em; margin-bottom: 8px; word-break:break-word; }
+  .pvp-player-result.p1 .pr-name { color:#1565C0; }
+  .pvp-player-result.p2 .pr-name { color:#C62828; }
+  
+  .pvp-player-result .pr-score {
+    font-size:2em; font-weight:bold; color:#8B0000; margin: 6px 0;
+  }
+  
+  .pvp-player-result .pr-detail {
+    font-size:0.78em; color:#666;
+  }
+  
+  .vs-badge {
+    font-size:1.5em; font-weight:bold; color:#8B0000;
+    display:flex; align-items:center; justify-content:center;
+    text-shadow: 0 0 15px #FFD700;
+  }
+  
+  /* === MODAL === */
+  .gift-modal {
+    position:fixed; inset: 0; background: rgba(0,0,0,0.85);
+    display:none; align-items:center; justify-content:center;
+    z-index: 1000; padding: 20px;
+  }
+  
+  .gift-modal.show { display:flex; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+  
+  .gift-box {
+    background: linear-gradient(145deg, #FFF8DC, #FFE4B5);
+    border: 5px solid #FFD700; border-radius: 22px;
+    padding: 25px 20px; text-align:center;
+    max-width: 380px; width:100%;
+    box-shadow: 0 20px 60px rgba(255,215,0,0.5);
+    animation: giftPop 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  
+  @keyframes giftPop {
+    from { transform: scale(0.3) rotate(-15deg); opacity:0; }
+    to { transform: scale(1) rotate(0); opacity:1; }
+  }
+  
+  .gift-box .gift-emoji {
+    font-size: 5.5em; display:block; margin-bottom: 8px;
+    animation: giftBounce 0.8s ease infinite;
+  }
+  
+  @keyframes giftBounce {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+  }
+  
+  .gift-box h3 { color:#8B0000; font-size:1.4em; margin-bottom: 6px; }
+  .gift-box .gift-name { color:#B22222; font-size:1em; font-weight:bold; margin-bottom: 12px; }
+  .gift-box .gift-desc { color:#666; font-size:0.85em; margin-bottom: 12px; }
+  .gift-box .reward-coins {
+    background: linear-gradient(145deg, #FFD700, #DAA520);
+    color:#4a0000; padding: 8px 18px; border-radius: 18px;
+    font-weight:bold; font-size:1em; display:inline-block; margin-bottom: 12px;
+  }
+  
+  .confetti {
+    position:fixed; pointer-events:none; z-index:9999;
+    animation: fall 3s linear forwards;
+  }
+  
+  @keyframes fall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity:1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity:0; }
+  }
+  
+  .btn {
+    background: linear-gradient(145deg, #B22222, #8B0000);
+    color:#FFD700; border: 3px solid #FFD700;
+    padding: 10px 20px; border-radius: 14px; cursor:pointer;
+    font-weight:bold; font-size:0.95em; margin: 5px 4px 0;
+    transition: all 0.25s; box-shadow: 0 5px 0 rgba(0,0,0,0.3);
+  }
+  
+  .btn:hover {
+    background: linear-gradient(145deg, #FFD700, #DAA520);
+    color:#8B0000; transform: translateY(-3px);
+  }
+  
+  .btn:active { transform: translateY(2px); }
+  .btn.green { background: linear-gradient(145deg, #4CAF50, #388E3C); color:#fff; border-color:#2E7D32; }
+  .btn.blue { background: linear-gradient(145deg, #2196F3, #1565C0); color:#fff; border-color:#0D47A1; }
+  .btn.red { background: linear-gradient(145deg, #F44336, #C62828); color:#fff; border-color:#B71C1C; }
+  
+  .tabs {
+    display:flex; gap: 5px; margin-bottom: 12px;
+    max-width: 650px; margin-left:auto; margin-right:auto;
+    background: rgba(139,0,0,0.1); padding: 4px; border-radius: 12px;
+  }
+  
+  .tab {
+    flex:1; background: transparent; border:none;
+    padding: 8px; border-radius: 8px; cursor:pointer;
+    font-weight:bold; font-size:0.82em; color:#8B0000;
+    transition: all 0.2s;
+  }
+  
+  .tab.active {
+    background: linear-gradient(145deg, #8B0000, #B22222);
+    color:#FFD700;
+  }
+  
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+  
+  .empty-state {
+    background: rgba(255,255,255,0.5);
+    border: 3px dashed #DAA520; border-radius: 16px;
+    padding: 30px 15px; text-align:center;
+    max-width: 500px; margin: 0 auto;
+  }
+  
+  .empty-state .e-icon { font-size: 3.5em; margin-bottom: 8px; display:block; }
+  .empty-state h3 { color:#8B0000; margin-bottom: 6px; font-size:1.05em; }
+  .empty-state p { color:#666; font-size:0.85em; margin-bottom: 12px; }
+  
+  @media (max-width:500px) {
+    .header h1 { font-size:1.3em; }
+    .answers { grid-template-columns: 1fr; }
+    .answer-btn { padding: 16px 10px; min-height: 56px; font-size:1em; }
+    .question-card .q-text { font-size:1.15em; }
+    .top-bar { grid-template-columns: 1fr 1fr 1fr; }
+    .top-bar .badge:first-child { display:none; }
+    .answer-options { grid-template-columns: 1fr; }
+    .option-grid { grid-template-columns: repeat(2, 1fr); }
+    .tabs { flex-direction:column; }
+    .mode-grid { grid-template-columns: 1fr; }
+    .players-input { grid-template-columns: 1fr; }
+    .pvp-result { grid-template-columns: 1fr; }
+    .vs-badge { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="coin-display">
+          <span class="coin-icon">₮</span>
+          <span id="headerCoinVal">0</span>
+        </div>
+        <button class="header-btn teacher" onclick="openTeacher()">👨‍🏫 Ustoz</button>
+        <button class="header-btn shop" onclick="openShop()">🛒 Do'kon</button>
+        <button class="header-btn sound" id="soundBtn" onclick="toggleSound()">🔊</button>
+      </div>
+      <h1>🧠 ZUKKO MATH 🧠</h1>
+      <p>11 sinf • 10,000+ savol • 2 o'yinchi rejimi!</p>
+    </div>
+  </div>
+
+  <!-- ===== BOSH SAHIFA ===== -->
+  <div class="screen active" id="homeScreen">
+    <h2>🎓 Sinfni tanlang</h2>
+    <p class="subtitle">Har sinf uchun 30+ mavzu va cheksiz misollar!</p>
+    <div class="grades-grid" id="gradesGrid"></div>
+    
+    <div id="teacherTopicsSection" style="margin-top:20px; display:none;">
+      <div style="height:3px; background: repeating-linear-gradient(90deg, #FFD700 0 10px, #8B0000 10px 20px); border-radius:10px; margin: 12px 0;"></div>
+      <h3 style="color:#8B0000; margin-bottom:10px; font-size:1.05em;">👨‍🏫 Ustoz mavzulari</h3>
+      <div class="topics-grid" id="teacherTopicsGrid"></div>
+    </div>
+  </div>
+
+  <!-- ===== MAVZULAR ===== -->
+  <div class="screen" id="topicsScreen">
+    <h2 id="topicsTitle">Mavzular</h2>
+    <p class="subtitle" id="topicsSubtitle">Mavzuni tanlang</p>
+    <div class="topics-grid" id="topicsGrid"></div>
+    <button class="btn" onclick="backHome()" style="margin-top:15px;">⬅ Orqaga</button>
+  </div>
+
+  <!-- ===== REJIM TANLASH ===== -->
+  <div class="screen" id="modeScreen">
+    <h2 id="modeTitle">O'yin rejimi</h2>
+    <p class="subtitle">Qanday o'ynaysiz?</p>
+    
+    <div class="mode-grid">
+      <div class="mode-card selected" id="modeSingle" onclick="selectMode('single', this)">
+        <span class="m-icon">👤</span>
+        <div class="m-name">1 O'yinchi</div>
+        <div class="m-desc">Yolg'iz mashq</div>
+      </div>
+      <div class="mode-card" id="modePvP" onclick="selectMode('pvp', this)">
+        <span class="m-icon">👥</span>
+        <div class="m-name">2 O'yinchi</div>
+        <div class="m-desc">Navbatma-navbat</div>
+      </div>
+    </div>
+    
+    <div id="playersInputSection" style="display:none; margin-bottom:15px;">
+      <div class="players-input">
+        <div class="player-input-box p1">
+          <label>🔵 1-o'yinchi ismi</label>
+          <input type="text" id="p1Name" placeholder="Masalan: Ali" maxlength="15">
+        </div>
+        <div class="player-input-box p2">
+          <label>🔴 2-o'yinchi ismi</label>
+          <input type="text" id="p2Name" placeholder="Masalan: Vali" maxlength="15">
+        </div>
+      </div>
+    </div>
+    
+    <button class="btn green" onclick="goToDifficulty()" style="font-size:1.05em; padding: 12px 30px; margin-top:10px;">➡ Davom etish</button>
+    <button class="btn" onclick="backHome()" style="margin-top:10px;">⬅ Orqaga</button>
+  </div>
+
+  <!-- ===== DARAJA TANLASH ===== -->
+  <div class="screen" id="difficultyScreen">
+    <h2 id="diffTitle">Daraja tanlang</h2>
+    <p class="subtitle">Har daraja uchun alohida vaqt</p>
+    
+    <div class="selection-box">
+      <h3>🎯 Qiyinlik darajasi</h3>
+      <div class="option-grid" style="grid-template-columns: repeat(3, 1fr);" id="diffGrid"></div>
+    </div>
+    
+    <div class="selection-box">
+      <h3>⏱ Har savol uchun vaqt</h3>
+      <div class="option-grid" style="grid-template-columns: repeat(4, 1fr);" id="timeGrid"></div>
+    </div>
+    
+    <div class="selection-box">
+      <h3>📝 Savollar soni</h3>
+      <div class="option-grid" style="grid-template-columns: repeat(4, 1fr);" id="countGrid">
+        <div class="select-option selected" onclick="selectCount(10, this)">10</div>
+        <div class="select-option" onclick="selectCount(15, this)">15</div>
+        <div class="select-option" onclick="selectCount(20, this)">20</div>
+        <div class="select-option" onclick="selectCount(30, this)">30</div>
+      </div>
+    </div>
+    
+    <button class="btn green" onclick="startGame()" style="font-size:1.1em; padding: 12px 30px;">▶ BOSHLASH</button>
+    <button class="btn" onclick="goBackToMode()" style="margin-top:10px;">⬅ Orqaga</button>
+  </div>
+
+  <!-- ===== O'YIN ===== -->
+  <div class="screen" id="gameScreen">
+    <div id="turnBanner" class="turn-banner" style="display:none;"></div>
+    
+    <div class="top-bar">
+      <div class="badge">
+        <div class="lbl">O'yinchi</div>
+        <div class="val" id="playerVal">1</div>
+      </div>
+      <div class="badge">
+        <div class="lbl">Savol</div>
+        <div class="val" id="qCounter">1/10</div>
+      </div>
+      <div class="badge timer-badge" id="timerBadge">
+        <div class="lbl">Vaqt</div>
+        <div class="val" id="timerVal">20</div>
+      </div>
+      <div class="badge">
+        <div class="lbl">Ball</div>
+        <div class="val" id="scoreVal">0</div>
+      </div>
+    </div>
+    
+    <div class="timer-bar-wrap" id="timerBarWrap">
+      <div class="timer-bar" id="timerBar"></div>
+    </div>
+    
+    <div id="questionArea"></div>
+    <button class="btn red" onclick="quitGame()" style="margin-top:10px; font-size:0.85em;">⏹ To'xtatish</button>
+  </div>
+
+  <!-- ===== NATIJA ===== -->
+  <div class="screen" id="resultScreen"></div>
+
+  <!-- ===== USTOZ ===== -->
+  <div class="screen" id="teacherScreen">
+    <h2>👨‍🏫 Ustoz Paneli</h2>
+    <p class="subtitle">Yangi mavzu yarating — saqlanadi</p>
+    
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('createTab')">➕ Yangi mavzu</button>
+      <button class="tab" onclick="switchTab('manageTab')">📋 Mavzularim</button>
+    </div>
+    
+    <div class="tab-content active" id="createTab">
+      <div class="teacher-form">
+        <div class="form-group">
+          <label>📝 Mavzu nomi</label>
+          <input type="text" id="topicName" placeholder="Masalan: Kasrlar, Tenglamalar...">
+        </div>
+        
+        <div class="form-group">
+          <label>🎓 Sinf</label>
+          <select id="topicGrade">
+            <option value="1">1-sinf</option><option value="2">2-sinf</option>
+            <option value="3">3-sinf</option><option value="4">4-sinf</option>
+            <option value="5">5-sinf</option><option value="6">6-sinf</option>
+            <option value="7">7-sinf</option><option value="8">8-sinf</option>
+            <option value="9">9-sinf</option><option value="10">10-sinf</option>
+            <option value="11">11-sinf</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>🎨 Emoji</label>
+          <select id="topicEmoji">
+            <option value="📚">📚 Kitob</option><option value="🔢">🔢 Raqamlar</option>
+            <option value="➗">➗ Bo'lish</option><option value="✖️">✖️ Ko'paytirish</option>
+            <option value="➕">➕ Qo'shish</option><option value="📐">📐 Geometriya</option>
+            <option value="🧮">🧮 Abak</option><option value="🎯">🎯 Nishon</option>
+            <option value="⭐">⭐ Yulduz</option><option value="🧠">🧠 Aql</option>
+            <option value="🔬">🔬 Fan</option><option value="📊">📊 Statistika</option>
+          </select>
+        </div>
+        
+        <div style="height:2px; background:#DAA520; margin: 12px 0;"></div>
+        
+        <div class="form-group">
+          <label>❓ Savol</label>
+          <textarea id="topicQuestion" rows="2" placeholder="Savol matni..."></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>✅ Javoblar (to'g'risini radio bilan belgilang)</label>
+          <div class="answer-options">
+            <div class="opt-row"><input type="radio" name="correctOpt" value="0" checked><input type="text" id="opt0" placeholder="A"></div>
+            <div class="opt-row"><input type="radio" name="correctOpt" value="1"><input type="text" id="opt1" placeholder="B"></div>
+            <div class="opt-row"><input type="radio" name="correctOpt" value="2"><input type="text" id="opt2" placeholder="C"></div>
+            <div class="opt-row"><input type="radio" name="correctOpt" value="3"><input type="text" id="opt3" placeholder="D"></div>
+          </div>
+        </div>
+        
+        <button class="btn green" onclick="addQuestionToTopic()" style="width:100%;">➕ Savolni mavzuga qo'shish</button>
+        
+        <div id="currentTopicInfo" style="display:none; margin-top:12px; background:#E8F5E9; border:2px solid #4CAF50; border-radius:10px; padding:8px; color:#2E7D32; font-size:0.8em;">
+          <b id="currentTopicName"></b>
+        </div>
+        
+        <div id="questionsPreview"></div>
+      </div>
+    </div>
+    
+    <div class="tab-content" id="manageTab">
+      <div id="teacherTopicsList"></div>
+    </div>
+    
+    <button class="btn" onclick="backHome()" style="margin-top:12px;">⬅ Bosh sahifa</button>
+  </div>
+
+  <!-- ===== DO'KON ===== -->
+  <div class="screen" id="shopScreen">
+    <h2>🛒 Do'kon</h2>
+    <p class="subtitle">Tangalaringizni sarflang!</p>
+    <div class="shop-items" id="shopItems"></div>
+    <button class="btn" onclick="backHome()" style="margin-top:12px;">⬅ Orqaga</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="gift-modal" id="giftModal">
+  <div class="gift-box">
+    <span class="gift-emoji" id="giftEmoji">🎁</span>
+    <h3 id="giftTitle">SOVG'A!</h3>
+    <div class="gift-name" id="giftName"></div>
+    <div class="gift-desc" id="giftDesc"></div>
+    <div class="reward-coins" id="giftReward"></div>
+    <button class="btn" onclick="closeGift()">Rahmat! 🎉</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// ZUKKO MATH — 2 O'YINCHI (PvP) REJIMI BILAN
+// ============================================================
+
+const TOPICS = {
+  1: [
+    { id: 't1_1', name: "Qo'shish (10 gacha)", emoji: '➕', gen: 'add10' },
+    { id: 't1_2', name: "Ayirish (10 gacha)", emoji: '➖', gen: 'sub10' },
+    { id: 't1_3', name: "Qo'shish (20 gacha)", emoji: '🔢', gen: 'add20' },
+    { id: 't1_4', name: "Ayirish (20 gacha)", emoji: '🔢', gen: 'sub20' },
+    { id: 't1_5', name: "Sanoq", emoji: '🔢', gen: 'count' },
+    { id: 't1_6', name: "Geometrik shakllar", emoji: '📐', gen: 'shapes' }
+  ],
+  2: [
+    { id: 't2_1', name: "Qo'shish (100 gacha)", emoji: '➕', gen: 'add100' },
+    { id: 't2_2', name: "Ayirish (100 gacha)", emoji: '➖', gen: 'sub100' },
+    { id: 't2_3', name: "Ko'paytirish (2-5)", emoji: '✖️', gen: 'mult25' },
+    { id: 't2_4', name: "Bo'lish (2-5)", emoji: '➗', gen: 'div25' },
+    { id: 't2_5', name: "Taqqoslash", emoji: '⚖️', gen: 'compare' },
+    { id: 't2_6', name: "Sonlar qatori", emoji: '🔢', gen: 'numberLine' }
+  ],
+  3: [
+    { id: 't3_1', name: "Ko'paytirish jadvali", emoji: '✖️', gen: 'multTable' },
+    { id: 't3_2', name: "Bo'lish amali", emoji: '➗', gen: 'divTable' },
+    { id: 't3_3', name: "Qo'shish (1000 gacha)", emoji: '➕', gen: 'add1000' },
+    { id: 't3_4', name: "Ayirish (1000 gacha)", emoji: '➖', gen: 'sub1000' },
+    { id: 't3_5', name: "Perimetr", emoji: '📐', gen: 'perimeter' },
+    { id: 't3_6', name: "Vaqt hisoblash", emoji: '🕐', gen: 'time' }
+  ],
+  4: [
+    { id: 't4_1', name: "Ko'p xonali qo'shish", emoji: '➕', gen: 'addMulti' },
+    { id: 't4_2', name: "Ko'p xonali ayirish", emoji: '➖', gen: 'subMulti' },
+    { id: 't4_3', name: "Ko'p xonali ko'paytirish", emoji: '✖️', gen: 'multMulti' },
+    { id: 't4_4', name: "Bo'lish qoldiq bilan", emoji: '➗', gen: 'divRemainder' },
+    { id: 't4_5', name: "Yuza hisoblash", emoji: '📐', gen: 'area' },
+    { id: 't4_6', name: "O'nli kasrlar", emoji: '🔢', gen: 'decimal' }
+  ],
+  5: [
+    { id: 't5_1', name: "Kasrlar - qo'shish", emoji: '🍕', gen: 'fracAdd' },
+    { id: 't5_2', name: "Kasrlar - ayirish", emoji: '🍕', gen: 'fracSub' },
+    { id: 't5_3', name: "Kasrlar - ko'paytirish", emoji: '🍕', gen: 'fracMult' },
+    { id: 't5_4', name: "Foizlar", emoji: '💯', gen: 'percent' },
+    { id: 't5_5', name: "O'nli kasrlar", emoji: '🔢', gen: 'decimal2' },
+    { id: 't5_6', name: "O'rtacha arifmetik", emoji: '📊', gen: 'average' }
+  ],
+  6: [
+    { id: 't6_1', name: "EKUB", emoji: '🔢', gen: 'gcd' },
+    { id: 't6_2', name: "EKUK", emoji: '🔢', gen: 'lcm' },
+    { id: 't6_3', name: "Manfiy sonlar", emoji: '➖', gen: 'negative' },
+    { id: 't6_4', name: "Daraja", emoji: '🔢', gen: 'power' },
+    { id: 't6_5', name: "Tenglamalar", emoji: '🧮', gen: 'eqBasic' },
+    { id: 't6_6', name: "Nisbat va proporsiya", emoji: '⚖️', gen: 'proportion' }
+  ],
+  7: [
+    { id: 't7_1', name: "Algebraik ifodalar", emoji: '🔤', gen: 'algebraic' },
+    { id: 't7_2', name: "Qisqa ko'paytirish", emoji: '✖️', gen: 'shortMult' },
+    { id: 't7_3', name: "Kvadrat ildiz", emoji: '√', gen: 'sqrt' },
+    { id: 't7_4', name: "Chiziqli tenglama", emoji: '🧮', gen: 'linearEq' },
+    { id: 't7_5', name: "Daraja xossalari", emoji: '🔢', gen: 'powerProp' },
+    { id: 't7_6', name: "Funksiya tushunchasi", emoji: '📈', gen: 'function' }
+  ],
+  8: [
+    { id: 't8_1', name: "Kvadrat ildiz", emoji: '√', gen: 'sqrtAdvanced' },
+    { id: 't8_2', name: "Kvadrat tenglama", emoji: '🧮', gen: 'quadratic' },
+    { id: 't8_3', name: "Vieta teoremasi", emoji: '📐', gen: 'vieta' },
+    { id: 't8_4', name: "Kasrli tenglama", emoji: '🍕', gen: 'fracEq' },
+    { id: 't8_5', name: "Tengsizliklar", emoji: '⚖️', gen: 'inequality' },
+    { id: 't8_6', name: "Geometriya - uchburchak", emoji: '📐', gen: 'triangle' }
+  ],
+  9: [
+    { id: 't9_1', name: "Trigonometriya - sin", emoji: '📐', gen: 'sin' },
+    { id: 't9_2', name: "Trigonometriya - cos", emoji: '📐', gen: 'cos' },
+    { id: 't9_3', name: "Trigonometriya - tg", emoji: '📐', gen: 'tg' },
+    { id: 't9_4', name: "Arifmetik progressiya", emoji: '🔢', gen: 'arithProg' },
+    { id: 't9_5', name: "Geometrik progressiya", emoji: '🔢', gen: 'geoProg' },
+    { id: 't9_6', name: "Aylana va doira", emoji: '⭕', gen: 'circle' }
+  ],
+  10: [
+    { id: 't10_1', name: "Logarifmlar", emoji: '📊', gen: 'log' },
+    { id: 't10_2', name: "Ko'rsatkichli tenglama", emoji: '🔢', gen: 'expEq' },
+    { id: 't10_3', name: "Trigonometrik ayniyatlar", emoji: '📐', gen: 'trigIdentity' },
+    { id: 't10_4', name: "Trigonometrik tenglama", emoji: '🧮', gen: 'trigEq' },
+    { id: 't10_5', name: "Kombinatorika", emoji: '🎲', gen: 'combinatorics' },
+    { id: 't10_6', name: "Ehtimollik", emoji: '🎲', gen: 'probability' }
+  ],
+  11: [
+    { id: 't11_1', name: "Hosila", emoji: '📈', gen: 'derivative' },
+    { id: 't11_2', name: 'Integral', emoji: '∫', gen: 'integral' },
+    { id: 't11_3', name: "Hosila - murakkab", emoji: '📈', gen: 'derivAdvanced' },
+    { id: 't11_4', name: "Integral - aniq", emoji: '∫', gen: 'intDefinite' },
+    { id: 't11_5', name: "Funksiya grafigi", emoji: '📊', gen: 'graph' },
+    { id: 't11_6', name: "Chegaralar", emoji: '∞', gen: 'limits' }
+  ]
+};
+
+const rnd = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const shuffle = (arr) => {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+};
+
+function makeOptions(answer, wrongs) {
+  const correct = String(answer);
+  const uniq = new Set();
+  wrongs.forEach(w => { const s = String(w); if (s !== correct) uniq.add(s); });
+  while (uniq.size < 3) uniq.add(String(answer) + '_' + uniq.size);
+  const opts = shuffle([correct, ...Array.from(uniq).slice(0, 3)]);
+  return { options: opts, a: opts.indexOf(correct) };
+}
+
+function similarWrongs(answer, count = 3) {
+  const wrongs = new Set();
+  let attempts = 0;
+  const num = Number(answer);
+  while (wrongs.size < count && attempts < 50) {
+    attempts++;
+    let w;
+    if (!isNaN(num) && Number.isFinite(num)) {
+      const offset = rnd(1, Math.max(3, Math.floor(Math.abs(num) * 0.3) + 1));
+      w = num + (Math.random() < 0.5 ? offset : -offset);
+      if (w === num) w = num + offset;
+    } else {
+      w = String(answer) + (attempts % 2 ? '1' : '2');
+    }
+    wrongs.add(w);
+  }
+  return Array.from(wrongs);
+}
+
+// ==== GENERATORLAR ====
+function genAdd10() { const a = rnd(1, 9), b = rnd(1, 10 - a); const ans = a + b; return { q: `${a} + ${b} = ?`, ...makeOptions(ans, similarWrongs(ans)) }; }
+function genSub10() { const a = rnd(2, 10), b = rnd(1, a - 1); const ans = a - b; return { q: `${a} - ${b} = ?`, ...makeOptions(ans, similarWrongs(ans)) }; }
+function genAdd20() { const a = rnd(1, 10), b = rnd(1, Math.min(19 - a, 10)); const ans = a + b; return { q: `${a} + ${b} = ?`, ...makeOptions(ans, similarWrongs(ans)) }; }
+function genSub20() { const a = rnd(10, 20), b = rnd(1, a - 1); const ans = a - b; return { q: `${a} - ${b} = ?`, ...makeOptions(ans, similarWrongs(ans)) }; }
+function genCount() { const n = rnd(10, 90); const ans = n + 1; return { q: `${n} dan keyin qaysi son keladi?`, ...makeOptions(ans, [n, n + 2, n - 1]) }; }
+function genShapes() {
+  const shapes = [{ name: "Kvadrat", sides: 4 }, { name: "Uchburchak", sides: 3 }, { name: "To'g'ri to'rtburchak", sides: 4 }, { name: "Beshburchak", sides: 5 }, { name: "Oltiburchak", sides: 6 }];
+  const s = shapes[rnd(0, shapes.length - 1)];
+  return { q: `${s.name}ning nechta tomoni bor?`, ...makeOptions(s.sides, [s.sides + 1, s.sides - 1, s.sides + 2]) };
+}
+function genAdd100() { const a = rnd(10, 90), b = rnd(1, Math.max(1, 99 - a)); const ans = a + b; return { q: `${a} + ${b} = ?`, ...makeOptions(ans, similarWrongs(ans)) }; }
+function genSub100() { const a = rnd(50, 99), b = rnd(1, a - 1); const ans = a - b; return { q: `${a} - ${b} = ?`, ...makeOptions(ans, similarWrongs(ans)) }; }
+function genMult25() { const a = rnd(2, 5), b = rnd(2, 9); const ans = a * b; return { q: `${a} × ${b} = ?`, ...makeOptions(ans, similarWrongs(ans)) }; }
+function genDiv25() { const b = rnd(2, 5), ans = rnd(2, 9); return { q: `${b * ans} ÷ ${b} = ?`, ...makeOptions(ans, similarWrongs(ans)) }; }
+function genCompare() { const a = rnd(10, 100), b = rnd(10, 100); const ans = Math.max(a, b); return { q: `Qaysi son katta: ${a} yoki ${b}?`, ...makeOptions(ans, [Math.min(a, b), ans + 1, ans - 1]) }; }
+function genNumberLine() { const start = rnd(1, 50), step = rnd(2, 5); const ans = start + step * 3; return { q: `${start}, ${start + step}, ${start + step * 2}, ... keyingi son?`, ...makeOptions(ans, [ans + 1, ans - 1, ans + step]) }; }
+function genMultTable() { const a = rnd(2, 9), b = rnd(2, 9); const ans = a * b; return { q: `${a} × ${b} = ?`, ...makeOptions(ans, similarWrongs(ans)) }; }
+function genDivTable() { const b = rnd(2, 9), ans = rnd(2, 9); return { q: `${b * ans} ÷ ${b} = ?`, ...makeOptions(ans, similarWrongs(ans)) }; }
+function genAdd1000() { const a = rnd(100, 900), b = rnd(10, 99); const ans = a + b; return { q: `${a} + ${b} = ?`, ...makeOptions(ans, similarWrongs(ans)) }; }
+function genSub1000() { const a = rnd(500, 999), b = rnd(10, 99); const ans = a - b; return { q: `${a} - ${b} = ?`, ...makeOptions(ans, similarWrongs(ans)) }; }
+function genPerimeter() { const a = rnd(3, 15), b = rnd(3, 15); const ans = 2 * (a + b); return { q: `To'g'ri to'rtburchak tomonlari ${a} va ${b}. Perimetri?`, ...makeOptions(ans, [a + b, a * b, 2 * a + b]) }; }
+function genTime() {
+  const h = rnd(1, 12), m = [0, 15, 30, 45][rnd(0, 3)];
+  const addH = rnd(1, 3);
+  let newH = (h + addH) % 12; if (newH === 0) newH = 12;
+  const mm = String(m).padStart(2, '0');
+  return { q: `Soat ${h}:${mm}. ${addH} soatdan keyin?`, ...makeOptions(`${newH}:${mm}`, [`${newH + 1 > 12 ? 1 : newH + 1}:${mm}`, `${newH - 1 === 0 ? 12 : newH - 1}:${mm}`, `${h}:${mm}`]) };
+}
+function genAddMulti() { const a = rnd(100, 999), b = rnd(100, 999); const ans = a + b; return { q: `${a} + ${b} = ?`, ...makeOptions(ans, similarWrongs(ans)) }; }
+function genSubMulti() { const a = rnd(500, 999), b = rnd(100, a - 1); const ans = a - b; return { q: `${a} - ${b} = ?`, ...makeOptions(ans, similarWrongs(ans)) }; }
+function genMultMulti() { const a = rnd(10, 30), b = rnd(2, 9); const ans = a * b; return { q: `${a} × ${b} = ?`, ...makeOptions(ans, similarWrongs(ans)) }; }
+function genDivRemainder() { const b = rnd(3, 9), q = rnd(3, 15), r = rnd(1, b - 1); const a = b * q + r; return { q: `${a} ÷ ${b} = ? (qoldiq bilan)`, ...makeOptions(`${q} qoldiq ${r}`, [`${q + 1} qoldiq ${r}`, `${q} qoldiq ${r + 1}`, `${q - 1} qoldiq ${r}`]) }; }
+function genArea() { const a = rnd(3, 15), b = rnd(3, 15); const ans = a * b; return { q: `To'g'ri to'rtburchak ${a}×${b}. Yuzasi?`, ...makeOptions(ans, [2 * (a + b), a + b, a * b + 1]) }; }
+function genDecimal() { const a = rnd(1, 9) + rnd(1, 9) / 10; const b = rnd(1, 9) + rnd(1, 9) / 10; const ans = (a + b).toFixed(1); return { q: `${a.toFixed(1)} + ${b.toFixed(1)} = ?`, ...makeOptions(ans, [(a + b + 0.1).toFixed(1), (a + b - 0.1).toFixed(1), (a + b + 1).toFixed(1)]) }; }
+function genFracAdd() { const b = rnd(3, 8), a = rnd(1, b - 2); const ans = `${a + 1}/${b}`; return { q: `${a}/${b} + 1/${b} = ?`, ...makeOptions(ans, [`${a}/${b}`, `${a + 2}/${b}`, `${a + 1}/${b + 1}`]) }; }
+function genFracSub() { const b = rnd(3, 8), a = rnd(3, b); const c = rnd(1, a - 1); const ans = `${a - c}/${b}`; return { q: `${a}/${b} - ${c}/${b} = ?`, ...makeOptions(ans, [`${a - c + 1}/${b}`, `${a - c}/${b + 1}`, `${a + c}/${b}`]) }; }
+function genFracMult() { const a = rnd(1, 5), b = rnd(2, 6), c = rnd(1, 5), d = rnd(2, 6); const num = a * c, den = b * d; return { q: `${a}/${b} × ${c}/${d} = ?`, ...makeOptions(`${num}/${den}`, [`${a + c}/${b + d}`, `${num + 1}/${den}`, `${num}/${den + 1}`]) }; }
+function genPercent() { const n = rnd(10, 100) * 2; const p = [10, 20, 25, 50][rnd(0, 3)]; const ans = n * p / 100; return { q: `${n} ning ${p}% i?`, ...makeOptions(ans, [ans + 1, ans - 1, ans + 2]) }; }
+function genDecimal2() { const a = rnd(1, 9) + rnd(1, 9) / 10; const b = rnd(2, 5); const ans = (a * b).toFixed(1); return { q: `${a.toFixed(1)} × ${b} = ?`, ...makeOptions(ans, [(a * b + 0.1).toFixed(1), (a * b - 0.1).toFixed(1), (a * b + 1).toFixed(1)]) }; }
+function genAverage() { const nums = [rnd(1, 20), rnd(1, 20), rnd(1, 20)]; const ans = Math.round(nums.reduce((s, n) => s + n, 0) / 3); return { q: `${nums.join(', ')} sonlarining o'rtachasi?`, ...makeOptions(ans, [ans + 1, ans - 1, ans + 2]) }; }
+function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+function lcm(a, b) { return a * b / gcd(a, b); }
+function genGcd() { const a = rnd(6, 30), b = rnd(6, 30); const ans = gcd(a, b); return { q: `EKUB(${a}, ${b}) = ?`, ...makeOptions(ans, [ans + 1, lcm(a, b), Math.min(a, b)]) }; }
+function genLcm() { const a = rnd(3, 12), b = rnd(3, 12); const ans = lcm(a, b); return { q: `EKUK(${a}, ${b}) = ?`, ...makeOptions(ans, [gcd(a, b), a * b, ans + 1]) }; }
+function genNegative() { const a = rnd(-10, -1), b = rnd(1, 10); const ans = a + b; return { q: `(${a}) + ${b} = ?`, ...makeOptions(ans, [ans + 1, ans - 1, -ans]) }; }
+function genPower() { const a = rnd(2, 6), n = rnd(2, 3); const ans = Math.pow(a, n); return { q: `${a}^${n} = ?`, ...makeOptions(ans, [a * n, ans + 1, ans - 1]) }; }
+function genEqBasic() { const x = rnd(2, 15), b = rnd(1, 20); return { q: `x + ${b} = ${x + b}, x = ?`, ...makeOptions(x, [x + 1, x - 1, x + 2]) }; }
+function genProportion() { const a = rnd(2, 10), b = rnd(2, 10), k = rnd(2, 5); const ans = b * k; return { q: `${a} : ${b} = ${a * k} : x, x = ?`, ...makeOptions(ans, [ans + 1, ans - 1, a * k]) }; }
+function genAlgebraic() { const a = rnd(2, 10), b = rnd(1, 20), x = rnd(1, 10); const ans = a * x + b; return { q: `${a}x + ${b}, x=${x} da qiymati?`, ...makeOptions(ans, [ans + 1, ans - 1, ans + 2]) }; }
+function genShortMult() { const a = rnd(2, 10), b = rnd(2, 10); const ans = `${a * a}+${2 * a * b}+${b * b}`; return { q: `(${a}+${b})² = ?`, ...makeOptions(ans, [`${a * a}+${b * b}`, `${a * a}-${2 * a * b}+${b * b}`, `${a}+${b}`]) }; }
+function genSqrt() { const n = rnd(2, 15); return { q: `√${n * n} = ?`, ...makeOptions(n, [n + 1, n - 1, n + 2]) }; }
+function genLinearEq() { const a = rnd(2, 8), x = rnd(1, 10), b = rnd(1, 20); return { q: `${a}x + ${b} = ${a * x + b}, x = ?`, ...makeOptions(x, [x + 1, x - 1, x + 2]) }; }
+function genPowerProp() { const a = rnd(2, 5), m = rnd(2, 4), n = rnd(2, 3); return { q: `${a}^${m} · ${a}^${n} = ?`, ...makeOptions(`${a}^${m + n}`, [`${a}^${m * n}`, `${a * 2}^${m + n}`, `${a}^${m - n}`]) }; }
+function genFunction() { const a = rnd(2, 5), b = rnd(1, 10), x = rnd(1, 8); return { q: `f(x)=${a}x+${b}, f(${x}) = ?`, ...makeOptions(a * x + b, [a * x, a * x + b + 1, x + b]) }; }
+function genSqrtAdvanced() { const n = rnd(2, 20); return { q: `√${n * n} + √${(n + 1) * (n + 1)} = ?`, ...makeOptions(2 * n + 1, [2 * n, 2 * n + 2, n * n]) }; }
+function genQuadratic() { const x1 = rnd(1, 8), x2 = rnd(1, 8); const b = -(x1 + x2), c = x1 * x2; const bSign = b >= 0 ? '+' : '-'; const cSign = c >= 0 ? '+' : '-'; return { q: `x² ${bSign} ${Math.abs(b)}x ${cSign} ${Math.abs(c)} = 0. Ildizlar?`, ...makeOptions(`${x1}, ${x2}`, [`${-x1}, ${-x2}`, `${x1 + 1}, ${x2 - 1}`, `${x1}, ${-x2}`]) }; }
+function genVieta() { const x1 = rnd(1, 8), x2 = rnd(1, 8); return { q: `x₁+x₂ = ${x1 + x2}, x₁·x₂ = ${x1 * x2}. Tenglama?`, ...makeOptions(`x²-${x1 + x2}x+${x1 * x2}=0`, [`x²+${x1 + x2}x+${x1 * x2}=0`, `x²-${x1 + x2}x-${x1 * x2}=0`, `x²+${x1 * x2}x+${x1 + x2}=0`]) }; }
+function genFracEq() { const x = rnd(2, 12), k = rnd(2, 6); return { q: `${k}/x = ${k / x}, x = ?`, ...makeOptions(x, [x + 1, x - 1, x + 2]) }; }
+function genInequality() { const x = rnd(1, 15), b = rnd(1, 10); return { q: `x + ${b} > ${x + b}. x ning eng kichik butun qiymati?`, ...makeOptions(x + 1, [x, x + 2, x - 1]) }; }
+function genTriangle() { const a = rnd(3, 15), b = rnd(3, 15), c = rnd(3, 15); return { q: `Uchburchak tomonlari ${a}, ${b}, ${c}. Perimetri?`, ...makeOptions(a + b + c, [a + b, a * b, a + b + c + 1]) }; }
+function genSin() { const angles = [{ d: 0, v: "0" }, { d: 30, v: "1/2" }, { d: 45, v: "√2/2" }, { d: 60, v: "√3/2" }, { d: 90, v: "1" }]; const a = angles[rnd(0, angles.length - 1)]; return { q: `sin ${a.d}° = ?`, ...makeOptions(a.v, angles.filter(x => x.v !== a.v).map(x => x.v)) }; }
+function genCos() { const angles = [{ d: 0, v: "1" }, { d: 30, v: "√3/2" }, { d: 45, v: "√2/2" }, { d: 60, v: "1/2" }, { d: 90, v: "0" }]; const a = angles[rnd(0, angles.length - 1)]; return { q: `cos ${a.d}° = ?`, ...makeOptions(a.v, angles.filter(x => x.v !== a.v).map(x => x.v)) }; }
+function genTg() { const angles = [{ d: 0, v: "0" }, { d: 30, v: "1/√3" }, { d: 45, v: "1" }, { d: 60, v: "√3" }]; const a = angles[rnd(0, angles.length - 1)]; return { q: `tg ${a.d}° = ?`, ...makeOptions(a.v, angles.filter(x => x.v !== a.v).map(x => x.v)) }; }
+function genArithProg() { const a1 = rnd(1, 10), d = rnd(1, 5), n = rnd(4, 10); const ans = a1 + (n - 1) * d; return { q: `a₁=${a1}, d=${d}. a${n} = ?`, ...makeOptions(ans, [ans + 1, ans - d, ans + d]) }; }
+function genGeoProg() { const b1 = rnd(1, 5), q = rnd(2, 3), n = rnd(3, 5); const ans = b1 * Math.pow(q, n - 1); return { q: `b₁=${b1}, q=${q}. b${n} = ?`, ...makeOptions(ans, [ans * q, ans / q, ans + 1]) }; }
+function genCircle() { const r = rnd(1, 10); const ans = (2 * Math.PI * r).toFixed(1); return { q: `Aylana radiusi ${r}. Uzunligi ≈ ? (π≈3.14)`, ...makeOptions(ans, [(Math.PI * r * r).toFixed(1), (2 * r).toFixed(1), (Math.PI * r).toFixed(1)]) }; }
+function genLog() { const base = [2, 3, 5][rnd(0, 2)]; const n = rnd(1, 4); return { q: `log_${base} ${Math.pow(base, n)} = ?`, ...makeOptions(n, [n + 1, n - 1, n * base]) }; }
+function genExpEq() { const base = [2, 3, 5][rnd(0, 2)]; const n = rnd(2, 5); return { q: `${base}^x = ${Math.pow(base, n)}, x = ?`, ...makeOptions(n, [n + 1, n - 1, n * base]) }; }
+function genTrigIdentity() { const ids = [{ q: "sin²α + cos²α = ?", a: "1" }, { q: "1 + tg²α = ?", a: "1/cos²α" }, { q: "sin 2α = ?", a: "2sinα·cosα" }, { q: "cos 2α = ?", a: "cos²α - sin²α" }]; const id = ids[rnd(0, ids.length - 1)]; return { q: id.q, ...makeOptions(id.a, ["0", "2", "sinα+cosα"]) }; }
+function genTrigEq() { return { q: "sin x = 0. x = ?", ...makeOptions("πn", ["π/2 + πn", "π/4 + πn", "2πn + 1"]) }; }
+function genCombinatorics() { const n = rnd(3, 7); let fact = 1; for (let i = 1; i <= n; i++) fact *= i; return { q: `${n}! = ?`, ...makeOptions(fact, [fact + 1, fact / n, n * n]) }; }
+function genProbability() { const total = [6, 8, 10][rnd(0, 2)]; const good = rnd(1, total - 1); const ans = `${good}/${total}`; return { q: `${total} ta shardan ${good} tasi qizil. Qizil olish ehtimoli?`, ...makeOptions(ans, [`${good + 1}/${total}`, `${good}/${total + 1}`, `${total - good}/${total}`]) }; }
+function genDerivative() { const n = rnd(2, 6), c = rnd(1, 5); return { q: `f(x)=${c}x^${n}, f'(x) = ?`, ...makeOptions(`${c * n}x^${n - 1}`, [`${n}x^${n - 1}`, `${c}x^${n - 1}`, `${c * n}x^${n}`]) }; }
+function genIntegral() { const n = rnd(2, 5), c = rnd(1, 4); return { q: `∫${c}x^${n - 1} dx = ?`, ...makeOptions(`${c}x^${n}/${n} + C`, [`${c}x^${n} + C`, `${n}x^${n - 1} + C`, `${c}x^${n + 1} + C`]) }; }
+function genDerivAdvanced() { return { q: "f(x) = sin x, f'(x) = ?", ...makeOptions("cos x", ["-cos x", "sin x", "-sin x"]) }; }
+function genIntDefinite() { const b = rnd(3, 5); return { q: `∫₀^${b} 1 dx = ?`, ...makeOptions(b, [b + 1, b - 1, 0]) }; }
+function genGraph() { return { q: "y = x² funksiyaning grafigi qanday?", ...makeOptions("Parabola", ["To'g'ri chiziq", "Giperbola", "Aylana"]) }; }
+function genLimits() { return { q: `lim(x→0) sin(x)/x = ?`, ...makeOptions(1, [0, 2, "∞"]) }; }
+
+const GENERATORS = {
+  add10: genAdd10, sub10: genSub10, add20: genAdd20, sub20: genSub20,
+  count: genCount, shapes: genShapes, add100: genAdd100, sub100: genSub100,
+  mult25: genMult25, div25: genDiv25, compare: genCompare, numberLine: genNumberLine,
+  multTable: genMultTable, divTable: genDivTable, add1000: genAdd1000, sub1000: genSub1000,
+  perimeter: genPerimeter, time: genTime, addMulti: genAddMulti, subMulti: genSubMulti,
+  multMulti: genMultMulti, divRemainder: genDivRemainder, area: genArea, decimal: genDecimal,
+  fracAdd: genFracAdd, fracSub: genFracSub, fracMult: genFracMult, percent: genPercent,
+  decimal2: genDecimal2, average: genAverage, gcd: genGcd, lcm: genLcm,
+  negative: genNegative, power: genPower, eqBasic: genEqBasic, proportion: genProportion,
+  algebraic: genAlgebraic, shortMult: genShortMult, sqrt: genSqrt, linearEq: genLinearEq,
+  powerProp: genPowerProp, function: genFunction, sqrtAdvanced: genSqrtAdvanced,
+  quadratic: genQuadratic, vieta: genVieta, fracEq: genFracEq, inequality: genInequality,
+  triangle: genTriangle, sin: genSin, cos: genCos, tg: genTg,
+  arithProg: genArithProg, geoProg: genGeoProg, circle: genCircle,
+  log: genLog, expEq: genExpEq, trigIdentity: genTrigIdentity, trigEq: genTrigEq,
+  combinatorics: genCombinatorics, probability: genProbability,
+  derivative: genDerivative, integral: genIntegral, derivAdvanced: genDerivAdvanced,
+  intDefinite: genIntDefinite, graph: genGraph, limits: genLimits
+};
+
+const gradeConfig = {
+  1: { name: '1-sinf', icon: '🌱' }, 2: { name: '2-sinf', icon: '🌿' },
+  3: { name: '3-sinf', icon: '🍀' }, 4: { name: '4-sinf', icon: '🌳' },
+  5: { name: '5-sinf', icon: '⭐' }, 6: { name: '6-sinf', icon: '🌟' },
+  7: { name: '7-sinf', icon: '💎' }, 8: { name: '8-sinf', icon: '🔥' },
+  9: { name: '9-sinf', icon: '⚡' }, 10: { name: '10-sinf', icon: '👑' },
+  11: { name: '11-sinf', icon: '🏆' }
+};
+
+const diffConfig = {
+  easy: { label: 'Oson', icon: '🌱', time: 20, bonus: 1 },
+  medium: { label: "O'rta", icon: '🔥', time: 15, bonus: 2 },
+  hard: { label: 'Qiyin', icon: '👑', time: 10, bonus: 3 }
+};
+
+const shopProducts = [
+  { id: 'hat', emoji: '🎩', name: "Shlyapa", price: 50 },
+  { id: 'book', emoji: '📚', name: "Kitob", price: 60 },
+  { id: 'doppi', emoji: '🕌', name: "Do'ppi", price: 80 },
+  { id: 'star', emoji: '⭐', name: "Yulduz", price: 100 },
+  { id: 'gift', emoji: '🎁', name: "Sovg'a", price: 120 },
+  { id: 'crown', emoji: '👑', name: "Toj", price: 150 },
+  { id: 'medal', emoji: '🥇', name: "Medal", price: 180 },
+  { id: 'diamond', emoji: '💎', name: "Olmos", price: 200 },
+  { id: 'trophy', emoji: '🏆', name: "Kubok", price: 250 },
+  { id: 'rocket', emoji: '🚀', name: "Raketa", price: 300 },
+  { id: 'unicorn', emoji: '🦄', name: "Unicorn", price: 400 },
+  { id: 'dragon', emoji: '🐉', name: "Ajdaho", price: 500 }
+];
+
+const giftRewards = [
+  { emoji: '🎁', title: "SOVG'A!", name: "Sirli quti", coins: 5 },
+  { emoji: '🪙', title: "TANGALAR!", name: "Oltin tangalar", coins: 10 },
+  { emoji: '⭐', title: "YULDUZ!", name: "Oltin yulduz", coins: 8 },
+  { emoji: '💎', title: "OLMOS!", name: "Qimmatbaho olmos", coins: 15 },
+  { emoji: '🏆', title: "KUBOK!", name: "G'olib kubogi", coins: 12 }
+];
+
+// ============ HOLAT ============
+let state = {
+  grade: null, topic: null, difficulty: 'easy',
+  questionCount: 10, timePerQuestion: 20,
+  mode: 'single',
+  questions: [], current: 0,
+  score: 0, correctCount: 0,
+  currentPlayer: 1,
+  p1: { name: "O'yinchi 1", score: 0, correct: 0, coins: 0 },
+  p2: { name: "O'yinchi 2", score: 0, correct: 0, coins: 0 },
+  timeLeft: 0, timer: null, barTimer: null, answered: false,
+  totalTime: 0, sessionCoins: 0, paused: false
+};
+
+let player = { coins: 0, owned: [], soundOn: true, bestScore: 0, gamesPlayed: 0 };
+let userTopics = [];
+let editingTopicId = null;
+let audioCtx = null;
+
+// ============ SAQLASH ============
+function loadData() {
+  try {
+    const p = localStorage.getItem('zukkomath_player_v1');
+    if (p) {
+      const parsed = JSON.parse(p);
+      if (typeof parsed.coins === 'number') player.coins = parsed.coins;
+      if (Array.isArray(parsed.owned)) player.owned = parsed.owned;
+      if (typeof parsed.soundOn === 'boolean') player.soundOn = parsed.soundOn;
+      if (typeof parsed.bestScore === 'number') player.bestScore = parsed.bestScore;
+      if (typeof parsed.gamesPlayed === 'number') player.gamesPlayed = parsed.gamesPlayed;
+    }
+    const t = localStorage.getItem('zukkomath_usertopics_v1');
+    if (t) {
+      const parsed = JSON.parse(t);
+      if (Array.isArray(parsed)) {
+        userTopics = parsed.filter(topic =>
+          topic && typeof topic.id === 'string' && topic.name && Array.isArray(topic.questions)
+        );
+      }
+    }
+  } catch (e) { console.warn('Yuklash xatosi:', e); }
+  updateCoinDisplay();
+  updateSoundBtn();
+  renderHome();
+}
+
+function saveData() {
+  try {
+    localStorage.setItem('zukkomath_player_v1', JSON.stringify(player));
+    localStorage.setItem('zukkomath_usertopics_v1', JSON.stringify(userTopics));
+  } catch (e) { console.warn('Saqlash xatosi:', e); }
+}
+
+function updateCoinDisplay() {
+  const el = document.getElementById('headerCoinVal');
+  if (el) el.textContent = player.coins;
+}
+
+function updateSoundBtn() {
+  const btn = document.getElementById('soundBtn');
+  if (!btn) return;
+  btn.textContent = player.soundOn ? '🔊' : '🔇';
+  btn.classList.toggle('off', !player.soundOn);
+}
+
+function toggleSound() {
+  player.soundOn = !player.soundOn;
+  saveData();
+  updateSoundBtn();
+  if (player.soundOn) playSound('click');
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function backHome() {
+  stopTimer();
+  showScreen('homeScreen');
+  renderHome();
+  playSound('click');
+}
+
+// ============ BOSH SAHIFA ============
+function renderHome() {
+  const grid = document.getElementById('gradesGrid');
+  let html = '';
+  for (let g = 1; g <= 11; g++) {
+    const cfg = gradeConfig[g];
+    const topicCount = TOPICS[g].length;
+    const totalQ = topicCount * 1000;
+    html += `
+      <div class="grade-card g${Math.min(5, Math.ceil(g / 2.2))}" onclick="openGrade(${g})">
+        <span class="g-icon">${cfg.icon}</span>
+        <div class="g-name">${cfg.name}</div>
+        <div class="g-count">${topicCount} mavzu</div>
+        <div class="g-count">~${totalQ.toLocaleString()}+ savol</div>
+      </div>
+    `;
+  }
+  grid.innerHTML = html;
+  
+  const ts = document.getElementById('teacherTopicsSection');
+  const tg = document.getElementById('teacherTopicsGrid');
+  if (userTopics.length > 0) {
+    ts.style.display = 'block';
+    let th = '';
+    userTopics.forEach(t => {
+      th += `
+        <div class="topic-card" onclick="openUserTopic('${t.id}')">
+          <span class="t-emoji">${t.emoji || '📚'}</span>
+          <div class="t-name">${t.name}</div>
+          <span class="badge-pill blue">${t.grade}-sinf</span>
+          <span class="badge-pill green">${t.questions.length} savol</span>
+        </div>
+      `;
+    });
+    tg.innerHTML = th;
+  } else {
+    ts.style.display = 'none';
+  }
+}
+
+function openGrade(g) {
+  state.grade = g;
+  const cfg = gradeConfig[g];
+  document.getElementById('topicsTitle').textContent = `${cfg.icon} ${cfg.name} — Mavzular`;
+  document.getElementById('topicsSubtitle').textContent = "Mavzuni tanlang va mashq qiling";
+  
+  const grid = document.getElementById('topicsGrid');
+  let html = '';
+  TOPICS[g].forEach(t => {
+    html += `
+      <div class="topic-card" onclick="openTopic('${t.id}')">
+        <span class="t-emoji">${t.emoji}</span>
+        <div class="t-name">${t.name}</div>
+        <span class="badge-pill green">~1000+ savol</span>
+      </div>
+    `;
+  });
+  grid.innerHTML = html;
+  showScreen('topicsScreen');
+  playSound('click');
+}
+
+function openTopic(id) {
+  const topic = TOPICS[state.grade].find(t => t.id === id);
+  if (!topic) return;
+  state.topic = { ...topic, isUser: false };
+  document.getElementById('modeTitle').textContent = `${topic.emoji} ${topic.name}`;
+  showScreen('modeScreen');
+  resetModeSelection();
+  playSound('click');
+}
+
+function openUserTopic(id) {
+  const topic = userTopics.find(t => t.id === id);
+  if (!topic) return;
+  if (!topic.questions || topic.questions.length === 0) {
+    alert("Bu mavzuda savollar yo'q!");
+    return;
+  }
+  state.topic = { ...topic, isUser: true };
+  state.grade = topic.grade;
+  document.getElementById('modeTitle').textContent = `${topic.emoji || '📚'} ${topic.name}`;
+  showScreen('modeScreen');
+  resetModeSelection();
+  playSound('click');
+}
+
+// ============ REJIM TANLASH ============
+function resetModeSelection() {
+  state.mode = 'single';
+  const single = document.getElementById('modeSingle');
+  const pvp = document.getElementById('modePvP');
+  if (single) single.classList.add('selected');
+  if (pvp) pvp.classList.remove('selected');
+  const section = document.getElementById('playersInputSection');
+  if (section) section.style.display = 'none';
+}
+
+function selectMode(mode, el) {
+  state.mode = mode;
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  const section = document.getElementById('playersInputSection');
+  if (section) section.style.display = mode === 'pvp' ? 'block' : 'none';
+  playSound('click');
+}
+
+function goToDifficulty() {
+  if (state.mode === 'pvp') {
+    const p1 = document.getElementById('p1Name').value.trim();
+    const p2 = document.getElementById('p2Name').value.trim();
+    if (!p1 || !p2) {
+      alert("Ikkala o'yinchi ismini ham kiriting!");
+      return;
+    }
+    state.p1.name = p1;
+    state.p2.name = p2;
+  } else {
+    state.p1.name = "Siz";
+  }
+  document.getElementById('diffTitle').textContent = state.topic.emoji + ' ' + state.topic.name;
+  renderDiffGrid();
+  renderTimeGrid();
+  showScreen('difficultyScreen');
+  playSound('click');
+}
+
+function goBackToMode() {
+  showScreen('modeScreen');
+}
+
+function renderDiffGrid() {
+  const grid = document.getElementById('diffGrid');
+  let html = '';
+  Object.keys(diffConfig).forEach(key => {
+    const cfg = diffConfig[key];
+    html += `
+      <div class="select-option ${state.difficulty === key ? 'selected' : ''}" onclick="selectDiff('${key}', this)">
+        <span class="opt-icon">${cfg.icon}</span>
+        ${cfg.label}
+        <div class="opt-time">⏱ ${cfg.time}s</div>
+      </div>
+    `;
+  });
+  grid.innerHTML = html;
+}
+
+function renderTimeGrid() {
+  const grid = document.getElementById('timeGrid');
+  const timeOptions = [10, 15, 20, 30, 45, 60, 0];
+  let html = '';
+  timeOptions.forEach(t => {
+    const selected = (state.timePerQuestion === t) ? 'selected' : '';
+    if (t === 0) {
+      html += `<div class="select-option ${selected}" onclick="selectTime(0, this)" style="grid-column: span 2;"><span class="opt-icon">∞</span>Vaqtsiz</div>`;
+    } else {
+      html += `<div class="select-option ${selected}" onclick="selectTime(${t}, this)">${t}s</div>`;
+    }
+  });
+  grid.innerHTML = html;
+}
+
+function selectDiff(key, el) {
+  state.difficulty = key;
+  document.querySelectorAll('#diffGrid .select-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  playSound('click');
+}
+
+function selectTime(seconds, el) {
+  state.timePerQuestion = seconds;
+  document.querySelectorAll('#timeGrid .select-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  playSound('click');
+}
+
+function selectCount(n, el) {
+  state.questionCount = n;
+  document.querySelectorAll('#countGrid .select-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  playSound('click');
+}
+
+// ============ O'YIN BOSHLASH ============
+function startGame() {
+  if (!state.topic) { alert("Mavzu tanlanmagan!"); return; }
+  
+  state.current = 0;
+  state.score = 0;
+  state.correctCount = 0;
+  state.answered = false;
+  state.sessionCoins = 0;
+  state.questions = [];
+  state.paused = false;
+  state.currentPlayer = 1;
+  state.p1.score = 0; state.p1.correct = 0; state.p1.coins = 0;
+  state.p2.score = 0; state.p2.correct = 0; state.p2.coins = 0;
+  
+  if (state.topic.isUser) {
+    const all = state.topic.questions.map(q => ({ ...q }));
+    shuffle(all);
+    for (let i = 0; i < state.questionCount; i++) {
+      const q = all[i % all.length];
+      const correctText = q.options[q.a];
+      const opts = shuffle([...q.options]);
+      state.questions.push({ q: q.q, options: opts, a: opts.indexOf(correctText) });
+    }
+  } else {
+    const gen = GENERATORS[state.topic.gen];
+    if (!gen) { alert("Generator topilmadi!"); return; }
+    const used = new Set();
+    let attempts = 0;
+    while (state.questions.length < state.questionCount && attempts < state.questionCount * 10) {
+      attempts++;
+      const q = gen();
+      if (used.has(q.q)) continue;
+      used.add(q.q);
+      state.questions.push(q);
+    }
+    while (state.questions.length < state.questionCount) {
+      state.questions.push(gen());
+    }
+  }
+  
+  player.gamesPlayed++;
+  saveData();
+  
+  showScreen('gameScreen');
+  updateTurnBanner();
+  playSound('start');
+  showQuestion();
+}
+
+function updateTurnBanner() {
+  const banner = document.getElementById('turnBanner');
+  if (!banner) return;
+  if (state.mode === 'pvp') {
+    banner.style.display = 'block';
+    banner.className = 'turn-banner' + (state.currentPlayer === 2 ? ' p2' : '');
+    const name = state.currentPlayer === 1 ? state.p1.name : state.p2.name;
+    const emoji = state.currentPlayer === 1 ? '🔵' : '🔴';
+    banner.innerHTML = `${emoji} Navbat: <b>${name}</b> — ${state.current + 1}/${state.questionCount}`;
+  } else {
+    banner.style.display = 'none';
+  }
+}
+
+function showQuestion() {
+  if (state.current >= state.questions.length) {
+    if (state.mode === 'pvp' && state.currentPlayer === 1) {
+      showHandoff();
+      return;
+    }
+    endGame();
+    return;
+  }
+  
+  state.answered = false;
+  const q = state.questions[state.current];
+  
+  const pv = document.getElementById('playerVal');
+  if (pv) pv.textContent = state.mode === 'pvp' ? (state.currentPlayer === 1 ? '1' : '2') : '1';
+  document.getElementById('qCounter').textContent = (state.current + 1) + '/' + state.questionCount;
+  
+  const currentScore = state.mode === 'pvp'
+    ? (state.currentPlayer === 1 ? state.p1.score : state.p2.score)
+    : state.score;
+  document.getElementById('scoreVal').textContent = currentScore;
+  
+  updateTurnBanner();
+  
+  if (state.timePerQuestion === 0) {
+    document.getElementById('timerVal').textContent = '∞';
+    document.getElementById('timerBarWrap').style.display = 'none';
+    document.getElementById('timerBadge').classList.remove('warning');
+    clearInterval(state.timer);
+    clearInterval(state.barTimer);
+    state.timeLeft = 999999;
+    state.totalTime = 999999;
+  } else {
+    document.getElementById('timerBarWrap').style.display = 'block';
+    state.timeLeft = state.timePerQuestion;
+    state.totalTime = state.timePerQuestion;
+    document.getElementById('timerVal').textContent = state.timeLeft;
+    startTimer();
+  }
+  
+  const area = document.getElementById('questionArea');
+  let html = `
+    <div class="question-card" id="qCard">
+      <div class="q-num-badge">SAVOL ${state.current + 1} • ${state.topic.name}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="answers">
+  `;
+  q.options.forEach((opt, i) => {
+    html += `<button class="answer-btn a${i}" onclick="answer(${i})" id="ans-${i}">${opt}</button>`;
+  });
+  html += `</div></div>`;
+  area.innerHTML = html;
+  playSound('question');
+}
+
+function startTimer() {
+  clearInterval(state.timer);
+  clearInterval(state.barTimer);
+  
+  const bar = document.getElementById('timerBar');
+  const badge = document.getElementById('timerBadge');
+  if (!bar || !badge) return;
+  bar.style.background = 'linear-gradient(90deg, #4CAF50, #8BC34A)';
+  bar.style.width = '100%';
+  badge.classList.remove('warning');
+  
+  const startTime = Date.now();
+  const totalMs = state.totalTime * 1000;
+  
+  state.barTimer = setInterval(() => {
+    const elapsed = Date.now() - startTime;
+    const remain = Math.max(0, totalMs - elapsed);
+    const pct = (remain / totalMs) * 100;
+    bar.style.width = pct + '%';
+    if (pct > 60) bar.style.background = 'linear-gradient(90deg, #4CAF50, #8BC34A)';
+    else if (pct > 30) bar.style.background = 'linear-gradient(90deg, #FFC107, #FF9800)';
+    else bar.style.background = 'linear-gradient(90deg, #F44336, #D32F2F)';
+    if (pct < 30) badge.classList.add('warning');
+  }, 50);
+  
+  state.timer = setInterval(() => {
+    state.timeLeft--;
+    const tv = document.getElementById('timerVal');
+    if (tv) tv.textContent = Math.max(0, state.timeLeft);
+    if (state.timeLeft <= 0) timeUp();
+  }, 1000);
+}
+
+function stopTimer() {
+  clearInterval(state.timer);
+  clearInterval(state.barTimer);
+}
+
+function timeUp() {
+  if (state.answered) return;
+  state.answered = true;
+  stopTimer();
+  playSound('wrong');
+  const q = state.questions[state.current];
+  const correctBtn = document.getElementById('ans-' + q.a);
+  if (correctBtn) correctBtn.classList.add('correct');
+  showFeedback('⏰');
+  setTimeout(() => { nextQuestion(); }, 1500);
+}
+
+function answer(index) {
+  if (state.answered) return;
+  state.answered = true;
+  stopTimer();
+  
+  const q = state.questions[state.current];
+  const isCorrect = index === q.a;
+  
+  for (let i = 0; i < q.options.length; i++) {
+    const btn = document.getElementById('ans-' + i);
+    if (btn) btn.disabled = true;
+  }
+  
+  if (isCorrect) {
+    const btn = document.getElementById('ans-' + index);
+    if (btn) btn.classList.add('correct');
+    showFeedback('✅');
+    playSound('correct');
+    spawnConfetti(15);
+    
+    const cfg = diffConfig[state.difficulty];
+    let timeBonus = 0;
+    if (state.timePerQuestion > 0) {
+      timeBonus = Math.round((state.timeLeft / state.totalTime) * 5);
+    }
+    const coinsEarned = (3 + timeBonus) * cfg.bonus;
+    const points = (10 + timeBonus) * cfg.bonus;
+    
+    if (state.mode === 'pvp') {
+      if (state.currentPlayer === 1) {
+        state.p1.score += points;
+        state.p1.correct++;
+        state.p1.coins += coinsEarned;
+      } else {
+        state.p2.score += points;
+        state.p2.correct++;
+        state.p2.coins += coinsEarned;
+      }
+    } else {
+      state.score += points;
+      state.correctCount++;
+    }
+    
+    state.sessionCoins += coinsEarned;
+    player.coins += coinsEarned;
+    saveData();
+    updateCoinDisplay();
+    
+    const currentScore = state.mode === 'pvp'
+      ? (state.currentPlayer === 1 ? state.p1.score : state.p2.score)
+      : state.score;
+    document.getElementById('scoreVal').textContent = currentScore;
+    showPointsPopup('+' + points + ' ⭐');
+    flyCoins(Math.min(coinsEarned, 8));
+    
+    if (Math.random() < 0.15) {
+      setTimeout(() => {
+        if (state.answered) {
+          stopTimer();
+          showRandomGift();
+        }
+      }, 700);
+    }
+  } else {
+    const wrongBtn = document.getElementById('ans-' + index);
+    if (wrongBtn) wrongBtn.classList.add('wrong');
+    const correctBtn = document.getElementById('ans-' + q.a);
+    if (correctBtn) correctBtn.classList.add('correct');
+    showFeedback('❌');
+    playSound('wrong');
+  }
+  
+  setTimeout(() => { nextQuestion(); }, 1300);
+}
+
+function nextQuestion() {
+  state.current++;
+  if (state.current >= state.questions.length) {
+    if (state.mode === 'pvp' && state.currentPlayer === 1) {
+      showHandoff();
+    } else {
+      endGame();
+    }
+  } else {
+    showQuestion();
+  }
+}
+
+// ============ PvP NAVBAT ALMASHISH ============
+function showHandoff() {
+  stopTimer();
+  state.currentPlayer = 2;
+  state.current = 0;
+  
+  const p1 = state.p1, p2 = state.p2;
+  document.getElementById('resultScreen').innerHTML = `
+    <div class="result-screen">
+      <div class="big-emoji">🔄</div>
+      <h2 style="color:#1565C0;">1-O'YINCHI TUGADI!</h2>
+      <p style="color:#8B0000; font-weight:bold; font-size:1.1em; margin: 10px 0;">🔵 ${p1.name}</p>
+      <div class="result-stats">
+        <div class="result-stat"><div class="num">${p1.correct}/${state.questionCount}</div><div class="lbl">To'g'ri</div></div>
+        <div class="result-stat"><div class="num">${p1.score}</div><div class="lbl">Ball</div></div>
+      </div>
+      <p style="color:#666; margin: 15px 0; font-size:1em;">Endi navbat: <b style="color:#C62828;">🔴 ${p2.name}</b></p>
+      <p style="color:#888; font-size:0.85em; margin-bottom:12px;">Qurilmani 2-o'yinchiga bering</p>
+      <button class="btn red" onclick="startPlayer2()" style="font-size:1.1em; padding:12px 30px;">▶ ${p2.name} BOSHLASH</button>
+    </div>
+  `;
+  showScreen('resultScreen');
+  playSound('start');
+}
+
+function startPlayer2() {
+  showScreen('gameScreen');
+  updateTurnBanner();
+  showQuestion();
+}
+
+// ============ NATIJA ============
+function endGame() {
+  stopTimer();
+  const total = state.questionCount;
+  
+  if (state.mode === 'pvp') {
+    showPvPResult();
+  } else {
+    showSingleResult(total);
+  }
+}
+
+function showSingleResult(total) {
+  const pct = total > 0 ? Math.round(state.correctCount / total * 100) : 0;
+  if (state.score > player.bestScore) player.bestScore = state.score;
+  saveData();
+  
+  let emoji, msg, title;
+  if (pct === 100) { emoji = '🏆'; title = 'MUKAMMAL!'; msg = "Barcha javoblar to'g'ri!"; }
+  else if (pct >= 80) { emoji = '🌟'; title = 'AJOYIB!'; msg = "Zo'r natija!"; }
+  else if (pct >= 60) { emoji = '👍'; title = 'YAXSHI!'; msg = 'Yaxshi natija!'; }
+  else if (pct >= 40) { emoji = '😊'; title = "O'RTACHA"; msg = 'Yaxshilash mumkin!'; }
+  else { emoji = '📚'; title = 'HARAKAT KERAK'; msg = "Mavzuni qayta o'qing!"; }
+  
+  if (pct >= 60) spawnConfetti(100);
+  playSound(pct >= 60 ? 'win' : 'lose');
+  
+  document.getElementById('resultScreen').innerHTML = `
+    <div class="result-screen">
+      <div class="big-emoji">${emoji}</div>
+      <h2>${title}</h2>
+      <p style="color:#8B0000; font-weight:bold;">${state.topic.emoji || ''} ${state.topic.name}</p>
+      <p style="color:#888; font-size:0.8em; margin-top:4px;">${state.grade}-sinf • ${diffConfig[state.difficulty].label}</p>
+      <p style="color:#4a0000; font-weight:bold; margin: 8px 0; font-size:0.95em;">${msg}</p>
+      <div class="coins-earned">🪙 +${state.sessionCoins} tanga!</div>
+      <div class="result-stats">
+        <div class="result-stat"><div class="num">${state.correctCount}/${total}</div><div class="lbl">To'g'ri</div></div>
+        <div class="result-stat"><div class="num">${state.score}</div><div class="lbl">Ball</div></div>
+        <div class="result-stat"><div class="num">${pct}%</div><div class="lbl">Natija</div></div>
+      </div>
+      <div style="background: linear-gradient(145deg, #FFD700, #DAA520); padding:10px; border-radius:14px; margin: 12px 0; border:2px solid #8B0000;">
+        <div style="color:#4a0000; font-size:0.8em;">Jami tangalaringiz:</div>
+        <div style="color:#4a0000; font-size:1.5em; font-weight:bold;">🪙 ${player.coins}</div>
+      </div>
+      <div style="background:#fff; padding:8px; border-radius:10px; margin: 8px 0; border:2px solid #DAA520; display:inline-block;">
+        <div style="color:#8B0000; font-size:0.8em;">🏅 Eng yaxshi ball: <b>${player.bestScore}</b></div>
+      </div>
+      <br>
+      <button class="btn" onclick="startGame()">🔄 Qayta o'ynash</button>
+      <button class="btn" onclick="backHome()">📚 Bosh sahifa</button>
+    </div>
+  `;
+  showScreen('resultScreen');
+}
+
+function showPvPResult() {
+  const p1 = state.p1, p2 = state.p2;
+  let winner = null;
+  if (p1.score > p2.score) winner = 1;
+  else if (p2.score > p1.score) winner = 2;
+  
+  if (winner) spawnConfetti(150);
+  playSound(winner ? 'win' : 'lose');
+  
+  let title = winner
+    ? `🏆 ${winner === 1 ? p1.name : p2.name} G'OLIB!`
+    : '🤝 DURRANG!';
+  
+  let emoji = winner ? '🏆' : '🤝';
+  
+  document.getElementById('resultScreen').innerHTML = `
+    <div class="result-screen">
+      <div class="big-emoji">${emoji}</div>
+      <h2>${title}</h2>
+      <p style="color:#8B0000; font-weight:bold;">${state.topic.emoji || ''} ${state.topic.name}</p>
+      <p style="color:#888; font-size:0.8em; margin-top:4px;">${state.grade}-sinf • ${diffConfig[state.difficulty].label} • ${state.questionCount} savol</p>
+      
+      <div class="pvp-result">
+        <div class="pvp-player-result p1 ${winner === 1 ? 'winner' : ''}">
+          <div class="pr-name">🔵 ${p1.name}</div>
+          <div class="pr-score">${p1.score}</div>
+          <div class="pr-detail">${p1.correct}/${state.questionCount} to'g'ri</div>
+          <div class="pr-detail">🪙 +${p1.coins} tanga</div>
+          ${winner === 1 ? '<div style="font-size:1.5em; margin-top:6px;">👑</div>' : ''}
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="pvp-player-result p2 ${winner === 2 ? 'winner' : ''}">
+          <div class="pr-name">🔴 ${p2.name}</div>
+          <div class="pr-score">${p2.score}</div>
+          <div class="pr-detail">${p2.correct}/${state.questionCount} to'g'ri</div>
+          <div class="pr-detail">🪙 +${p2.coins} tanga</div>
+          ${winner === 2 ? '<div style="font-size:1.5em; margin-top:6px;">👑</div>' : ''}
+        </div>
+      </div>
+      
+      <div class="coins-earned">🪙 Jami: +${state.sessionCoins} tanga!</div>
+      
+      <div style="background: linear-gradient(145deg, #FFD700, #DAA520); padding:10px; border-radius:14px; margin: 12px auto; max-width:300px; border:2px solid #8B0000;">
+        <div style="color:#4a0000; font-size:0.8em;">Umumiy tangalaringiz:</div>
+        <div style="color:#4a0000; font-size:1.5em; font-weight:bold;">🪙 ${player.coins}</div>
+      </div>
+      
+      <button class="btn green" onclick="startGame()">🔄 Yana o'ynash</button>
+      <button class="btn" onclick="backHome()">📚 Bosh sahifa</button>
+    </div>
+  `;
+  showScreen('resultScreen');
+}
+
+function quitGame() {
+  if (!confirm("O'yinni to'xtatishni xohlaysizmi? Natija saqlanmaydi.")) return;
+  stopTimer();
+  backHome();
+}
+
+// ============ SOVG'A ============
+function flyCoins(count) {
+  const qCard = document.getElementById('qCard');
+  const coinDisplay = document.querySelector('.coin-display');
+  if (!qCard || !coinDisplay) return;
+  const rect = qCard.getBoundingClientRect();
+  const startX = rect.left + rect.width / 2;
+  const startY = rect.top + rect.height / 2;
+  const coinTarget = coinDisplay.getBoundingClientRect();
+  const endX = coinTarget.left + coinTarget.width / 2;
+  const endY = coinTarget.top + coinTarget.height / 2;
+  const showCount = Math.min(count, 6);
+  for (let i = 0; i < showCount; i++) {
+    setTimeout(() => {
+      const coin = document.createElement('div');
+      coin.className = 'flying-coin';
+      coin.textContent = '₮';
+      coin.style.left = (startX - 15 + (Math.random() - 0.5) * 80) + 'px';
+      coin.style.top = (startY - 15 + (Math.random() - 0.5) * 60) + 'px';
+      document.body.appendChild(coin);
+      coin.animate([
+        { transform: 'translate(0,0) scale(0) rotate(0deg)', opacity: 1 },
+        { transform: `translate(${(endX - startX) * 0.5}px,${(endY - startY) * 0.3 - 100}px) scale(1.5) rotate(180deg)`, opacity: 1, offset: 0.5 },
+        { transform: `translate(${endX - startX}px,${endY - startY}px) scale(0) rotate(360deg)`, opacity: 0 }
+      ], { duration: 900, easing: 'ease-in-out' }).onfinish = () => coin.remove();
+    }, i * 80);
+  }
+}
+
+function showRandomGift() {
+  const gift = giftRewards[Math.floor(Math.random() * giftRewards.length)];
+  document.getElementById('giftEmoji').textContent = gift.emoji;
+  document.getElementById('giftTitle').textContent = gift.title;
+  document.getElementById('giftName').textContent = gift.name;
+  document.getElementById('giftDesc').textContent = "Tabriklaymiz!";
+  document.getElementById('giftReward').innerHTML = `<span style="font-size:1.2em;">+${gift.coins}</span> 🪙 tanga!`;
+  document.getElementById('giftModal').classList.add('show');
+  player.coins += gift.coins;
+  state.sessionCoins += gift.coins;
+  if (state.mode === 'pvp') {
+    if (state.currentPlayer === 1) state.p1.coins += gift.coins;
+    else state.p2.coins += gift.coins;
+  }
+  saveData();
+  updateCoinDisplay();
+  playSound('win');
+  spawnConfetti(50);
+}
+
+function closeGift() {
+  document.getElementById('giftModal').classList.remove('show');
+  playSound('click');
+  if (state.timePerQuestion > 0 && state.timeLeft > 0 && !state.answered) startTimer();
+}
+
+function showFeedback(symbol) {
+  const card = document.getElementById('qCard');
+  if (!card) return;
+  const fb = document.createElement('div');
+  fb.className = 'feedback';
+  fb.textContent = symbol;
+  card.appendChild(fb);
+  setTimeout(() => fb.remove(), 800);
+}
+
+function showPointsPopup(text) {
+  const card = document.getElementById('qCard');
+  if (!card) return;
+  const pop = document.createElement('div');
+  pop.style.cssText = `position:absolute; top:12px; right:12px; font-size:1.3em; font-weight:bold; color:#00C853; text-shadow: 0 0 15px #00E676, 2px 2px 0 #000; animation: feedbackPop 1s ease forwards; z-index:20; pointer-events:none;`;
+  pop.textContent = text;
+  card.appendChild(pop);
+  setTimeout(() => pop.remove(), 1000);
+}
+
+// ============ USTOZ ============
+function openTeacher() {
+  showScreen('teacherScreen');
+  renderTeacherTopics();
+  updateCurrentTopicInfo();
+  playSound('click');
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  const tabEl = document.getElementById(tabId);
+  if (tabEl) tabEl.classList.add('active');
+  const tabs = document.querySelectorAll('.tab');
+  if (tabId === 'createTab' && tabs[0]) tabs[0].classList.add('active');
+  else if (tabId === 'manageTab' && tabs[1]) tabs[1].classList.add('active');
+  if (tabId === 'manageTab') renderTeacherTopics();
+}
+
+function addQuestionToTopic() {
+  const name = document.getElementById('topicName').value.trim();
+  const grade = parseInt(document.getElementById('topicGrade').value);
+  const emoji = document.getElementById('topicEmoji').value;
+  const questionText = document.getElementById('topicQuestion').value.trim();
+  const opt0 = document.getElementById('opt0').value.trim();
+  const opt1 = document.getElementById('opt1').value.trim();
+  const opt2 = document.getElementById('opt2').value.trim();
+  const opt3 = document.getElementById('opt3').value.trim();
+  const checked = document.querySelector('input[name="correctOpt"]:checked');
+  const correctOpt = checked ? parseInt(checked.value) : 0;
+  
+  if (!name) { alert("Mavzu nomini kiriting!"); return; }
+  if (!questionText) { alert("Savolni kiriting!"); return; }
+  if (!opt0 || !opt1 || !opt2 || !opt3) { alert("Barcha 4 javobni kiriting!"); return; }
+  
+  let topic = userTopics.find(t => t.name === name && t.grade === grade);
+  if (!topic) {
+    topic = { id: 'user_' + Date.now(), name, grade, emoji, questions: [] };
+    userTopics.push(topic);
+  } else {
+    topic.emoji = emoji;
+  }
+  topic.questions.push({ q: questionText, options: [opt0, opt1, opt2, opt3], a: correctOpt });
+  editingTopicId = topic.id;
+  saveData();
+  
+  document.getElementById('topicQuestion').value = '';
+  document.getElementById('opt0').value = '';
+  document.getElementById('opt1').value = '';
+  document.getElementById('opt2').value = '';
+  document.getElementById('opt3').value = '';
+  const r0 = document.querySelector('input[name="correctOpt"][value="0"]');
+  if (r0) r0.checked = true;
+  
+  updateCurrentTopicInfo();
+  renderTeacherTopics();
+  renderHome();
+  playSound('correct');
+  spawnConfetti(20);
+}
+
+function updateCurrentTopicInfo() {
+  const info = document.getElementById('currentTopicInfo');
+  if (!info) return;
+  if (!editingTopicId) { info.style.display = 'none'; return; }
+  const topic = userTopics.find(t => t.id === editingTopicId);
+  if (!topic) { info.style.display = 'none'; return; }
+  info.style.display = 'block';
+  const nameEl = document.getElementById('currentTopicName');
+  if (nameEl) nameEl.textContent = `${topic.emoji} ${topic.name} — ${topic.questions.length} ta savol`;
+  renderQuestionsPreview(topic);
+}
+
+function renderQuestionsPreview(topic) {
+  const el = document.getElementById('questionsPreview');
+  if (!el) return;
+  if (!topic || topic.questions.length === 0) { el.innerHTML = ''; return; }
+  let html = `<div style="margin-top:12px; text-align:left;"><h3 style="color:#8B0000; font-size:0.95em; margin-bottom:8px;">📋 Mavzu savollari (${topic.questions.length})</h3>`;
+  topic.questions.forEach((q, i) => {
+    html += `<div class="q-preview-item"><div class="qp-text">${i + 1}. ${q.q}</div><div class="qp-answer">✓ ${q.options[q.a]}</div><button class="mini-btn" onclick="deleteQuestion('${topic.id}', ${i})">🗑</button></div>`;
+  });
+  html += `</div>`;
+  el.innerHTML = html;
+}
+
+function deleteQuestion(topicId, index) {
+  const topic = userTopics.find(t => t.id === topicId);
+  if (!topic) return;
+  if (!confirm("Bu savolni o'chirishni tasdiqlaysizmi?")) return;
+  topic.questions.splice(index, 1);
+  saveData();
+  updateCurrentTopicInfo();
+  renderTeacherTopics();
+  renderHome();
+}
+
+function renderTeacherTopics() {
+  const el = document.getElementById('teacherTopicsList');
+  if (!el) return;
+  if (userTopics.length === 0) {
+    el.innerHTML = '<div class="empty-state"><span class="e-icon">📚</span><h3>Hali mavzular yo\'q</h3><p>"Yangi mavzu" tabida mavzu yarating</p></div>';
+    return;
+  }
+  let html = '';
+  userTopics.forEach(t => {
+    const cfg = gradeConfig[t.grade] || { name: t.grade + '-sinf' };
+    html += `
+      <div class="ttopic-item">
+        <div class="tt-info">
+          <div class="tt-name">${t.emoji || '📚'} ${t.name}</div>
+          <div class="tt-meta">${cfg.name} • ${t.questions.length} savol</div>
+        </div>
+        <div class="tt-actions">
+          <button class="mini-btn blue" onclick="editTopic('${t.id}')">✏️</button>
+          <button class="mini-btn" onclick="deleteTopic('${t.id}')">🗑</button>
+        </div>
+      </div>
+    `;
+  });
+  el.innerHTML = html;
+}
+
+function editTopic(id) {
+  const topic = userTopics.find(t => t.id === id);
+  if (!topic) return;
+  document.getElementById('topicName').value = topic.name;
+  document.getElementById('topicGrade').value = topic.grade;
+  document.getElementById('topicEmoji').value = topic.emoji || '📚';
+  editingTopicId = id;
+  switchTab('createTab');
+  updateCurrentTopicInfo();
+}
+
+function deleteTopic(id) {
+  if (!confirm("Mavzuni o'chirishni tasdiqlaysizmi?")) return;
+  userTopics = userTopics.filter(t => t.id !== id);
+  if (editingTopicId === id) { editingTopicId = null; updateCurrentTopicInfo(); }
+  saveData();
+  renderTeacherTopics();
+  renderHome();
+}
+
+// ============ DO'KON ============
+function openShop() {
+  showScreen('shopScreen');
+  renderShop();
+  playSound('click');
+}
+
+function renderShop() {
+  const items = document.getElementById('shopItems');
+  if (!items) return;
+  let html = '';
+  shopProducts.forEach(p => {
+    const owned = player.owned.includes(p.id);
+    const canAfford = player.coins >= p.price;
+    html += `
+      <div class="shop-item ${owned ? 'owned' : ''}">
+        <span class="item-emoji">${p.emoji}</span>
+        <div class="item-name">${p.name}</div>
+        <div class="item-price">🪙 ${p.price}</div>
+        <button class="buy-btn" ${owned || !canAfford ? 'disabled' : ''} onclick="buyItem('${p.id}')">
+          ${owned ? '✓ Bor' : !canAfford ? 'Tanga kam' : 'Sotib ol'}
+        </button>
+      </div>
+    `;
+  });
+  items.innerHTML = html;
+}
+
+function buyItem(id) {
+  const product = shopProducts.find(p => p.id === id);
+  if (!product) return;
+  if (player.owned.includes(id)) return;
+  if (player.coins < product.price) return;
+  player.coins -= product.price;
+  player.owned.push(id);
+  saveData();
+  updateCoinDisplay();
+  renderShop();
+  playSound('win');
+  spawnConfetti(50);
+  document.getElementById('giftEmoji').textContent = product.emoji;
+  document.getElementById('giftTitle').textContent = 'SOTIB OLINDI!';
+  document.getElementById('giftName').textContent = product.name;
+  document.getElementById('giftDesc').textContent = "Sizning kolleksiyangizda!";
+  document.getElementById('giftReward').innerHTML = '🎉 Tabriklaymiz!';
+  document.getElementById('giftModal').classList.add('show');
+}
+
+// ============ EFFEKTLAR ============
+function spawnConfetti(count) {
+  const colors = ['#FFD700', '#FF5252', '#448AFF', '#66BB6A', '#FFB300', '#E040FB', '#00E5FF'];
+  for (let i = 0; i < count; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + '%';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    c.style.width = (Math.random() * 8 + 6) + 'px';
+    c.style.height = (Math.random() * 8 + 6) + 'px';
+    c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    c.style.animationDelay = (Math.random() * 0.4) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+
+function playSound(type) {
+  if (!player.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const tones = {
+      correct: [[523, 0], [659, 0.08], [784, 0.16], [1047, 0.24]],
+      wrong: [[300, 0], [180, 0.12]],
+      click: [[600, 0]],
+      start: [[440, 0], [554, 0.1], [659, 0.2]],
+      question: [[700, 0]],
+      win: [[523, 0], [659, 0.1], [784, 0.2], [1047, 0.3], [1319, 0.4]],
+      lose: [[400, 0], [300, 0.15], [200, 0.3]]
+    };
+    const notes = tones[type] || tones.click;
+    notes.forEach(([freq, delay]) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.frequency.setValueAtTime(freq, now + delay);
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0.12, now + delay);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + delay + 0.25);
+      osc.start(now + delay);
+      osc.stop(now + delay + 0.3);
+    });
+  } catch (e) {}
+}
+
+window.addEventListener('beforeunload', (e) => {
+  if (state.timer && state.topic) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+
+loadData();
+</script>
+</body>
+</html>
